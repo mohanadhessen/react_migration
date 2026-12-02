@@ -1,0 +1,46 @@
+.mobileNav {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background-color: var(--top-card-background);
+    border: 1px solid var(--border-color);
+    padding: 12px 0 12px 0;
+    height: 64px;
+
+}
+
+.link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-text);
+}
+
+.mobileNav svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.mobileNavMoreBtn {
+    color: var(--primary-text);
+}
+
+.moreNavLinks {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    color: var(--secondary-text);
+    gap: 24px;
+}
+
+.moreNavLink {
+    display: flex;
+    gap: 16px;
+    color: var(--secondary-text);
+}
+
+.active,
+.active:hover {
+    color: var(--brand-color);
+}

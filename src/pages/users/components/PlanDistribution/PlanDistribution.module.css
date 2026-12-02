@@ -1,0 +1,99 @@
+.planDistributionCard {
+    display: flex;
+    width: 100%;
+    height: 300px;
+}
+
+.planDistributionCard > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.chart {
+    height: 200px;
+    width: 200px;
+}
+
+.chart svg text:first-of-type {
+    fill: var(--primary-text);
+}
+
+.chart svg text {
+    fill: var(--secondary-text);
+    font-weight: 600;
+}
+
+.chart path {
+    stroke: var(--card-background);
+}
+
+.PlanDistribution {
+    display: flex;
+    gap: 32px;
+    width: fit-content;
+}
+
+.legendsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-self: center;
+}
+
+.legend {
+    display: flex;
+    gap: 50px;
+}
+
+.planColor {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+}
+
+.planName {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--primary-text);
+}
+
+.planValue,
+.planPercentage {
+    font-weight: 600;
+    color: var(--secondary-text);
+}
+
+.planStats {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+    margin-left: auto;
+}
+
+.mainCardTitle {
+    font-weight: 600;
+    font-size: 1.5em;
+    line-height: 1;
+    color: var(--primary-text);
+}
+
+
+@media (max-width: 768px) {
+
+    .legend{
+        flex-direction: column;
+        gap: 0;
+        
+    }
+    .planStats{
+       display: none;
+    }
+    .PlanDistribution{
+        width: 100%;
+        justify-content: space-between;
+        gap: 0;
+    }
+}

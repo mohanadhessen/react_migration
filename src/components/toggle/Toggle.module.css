@@ -1,0 +1,45 @@
+
+
+.noticicationHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.noticicationHeaderText p {
+  margin: 0;
+}
+
+.langaugeTextMain {
+  color: var(--primary-text);
+}
+
+.langaugeTextSub {
+  font-size: small;
+}
+
+.toggleExample {
+  display: flex;
+  width: fit-content;
+  height: fit-content;
+}
+
+.toggleContainer {
+  box-sizing: border-box;
+  width: 60px;
+  height: 30px;
+  border-radius: 9999px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 6px;
+  border: none;
+  transition: background-color 0.2s;
+}
+
+.toggleHandle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: white;
+}

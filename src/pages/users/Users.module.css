@@ -1,0 +1,294 @@
+.users {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.primaryKpis {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 24px;
+}
+
+.primaryKpis > * {
+    height: 300px;
+}
+
+.primaryKpis > :first-child {
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: 100%;
+    flex: 0 1 auto;
+}
+
+
+
+.userTableItem {
+    display: grid;
+    grid-template-columns: 2fr repeat(4, minmax(0, 1fr));
+    border-radius: 9999px;
+
+}
+
+
+.userTableItem li {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    padding: 8px 16px;
+}
+
+
+.userTableItem li:last-child {
+    justify-content: center;
+}
+
+.enter {
+    animation: enterUp 450ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(min(var(--i, 0), 10) * 45ms);
+}
+
+.notActive.enter {
+    animation-name: enterUpInactive;
+}
+
+@keyframes enterUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes enterUpInactive {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 0.5;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .enter {
+        animation: enterFade 200ms both;
+        animation-delay: 0ms;
+    }
+
+    .notActive.enter {
+        animation-name: enterFadeInactive;
+    }
+}
+
+@keyframes enterFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes enterFadeInactive {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 0.5;
+    }
+}
+
+
+
+
+
+.dashboardText {
+    font-weight: 600;
+    font-size: large;
+}
+
+.dashboardContent {
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.percentageUp {
+    display: inline-flex;
+    gap: 4px;
+    background-color: #cef9dd;
+    padding: 8px;
+    border-radius: 4px;
+    color: #43805e;
+    align-items: center;
+    font-weight: 600;
+}
+
+
+
+.percentageDown {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background-color: #f8dfdf;
+    padding: 8px;
+    border-radius: 4px;
+    color: #be583c;
+    font-weight: 600;
+}
+
+
+.userInfoContainer {
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 8px;
+    display: flex;
+    gap: 16px;
+}
+
+.userIcon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--brand-color);
+    color: #F2F3F5;
+    border-radius: 50%;
+}
+
+.userIcon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+.userText {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    font-weight: 600;
+}
+
+.userText span {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.userEmail {
+    font-size: smaller;
+    color: gray;
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+
+.userName {
+    display: flex;
+    gap: 16px;
+}
+
+.createdAt {
+    font-weight: 600;
+    color: gray;
+}
+
+.moreBtn {
+    padding: 8px;
+    border-radius: 50%;
+    color: var(--primary-text);
+}
+
+
+
+[data-theme="dark"] .moreBtn:hover {
+    background-color: #353535;
+    color: #f0f0f0;
+}
+
+[data-theme="light"] .moreBtn:hover {
+    background-color: #f0f0f0;
+    color: #222222;
+}
+
+
+
+.userPlan {
+    font-weight: 600;
+}
+
+
+.status {
+    font-weight: 600;
+    color: var(--secondary-text);
+}
+
+.notActive {
+    opacity: 0.5;
+
+    background-color: #f0f0f0;
+}
+
+
+[data-theme="dark"] .notActive {
+    background-color: #353535;
+    opacity: 0.5;
+}
+
+
+.dropdown {
+    background-color: var(--background-color);
+    border: 1px solid var(--border-color);
+    color: var(--primary-text);
+}
+
+.menuItem {
+    --menu-item-color: var(--primary-text);
+}
+
+[data-theme="dark"] .menuItem:hover {
+    background-color: #353535;
+}
+
+[data-theme="light"] .menuItem:hover {
+    background-color: #f0f0f0;
+}
+
+.mobilePrimaryKpis {
+    display: none;
+}
+
+.mobileTable {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .primaryKpis {
+        display: none;
+    }
+    .mobilePrimaryKpis {
+        display: block;
+    }
+    .desktopTable {
+        display: none;
+    }
+    .mobileTable {
+        display: block;
+    }
+}

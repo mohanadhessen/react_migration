@@ -1,0 +1,198 @@
+.table {
+    border: 1px solid var(--border-color);
+    padding: 24px;
+    border-radius: 16px;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    background-color: var(--card-background);
+    gap: 24px;
+}
+
+.TableHeader {
+    display: flex;
+    justify-content: space-between;
+}
+
+.tableControls {
+    display: flex;
+    gap: 8px;
+}
+
+.searchBar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border-color);
+    height: fit-content;
+    width: fit-content;
+    padding: 8px 12px;
+    border-radius: 9999px;
+    color: var(--secondary-text);
+}
+
+.searchBar input {
+    appearance: none;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font: inherit;
+    padding: 0;
+    width: 250px;
+}
+
+
+.searchBar:focus-within {
+    border-color: var(--brand-color);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-color) 25%, transparent);
+}
+
+.searchBar:hover {
+    border-color: var(--brand-color);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-color) 25%, transparent);
+}
+
+
+
+.activeFilter .filterBillContent {
+    color: var(--brand-text-color);
+}
+
+.activeFilter {
+    color: var(--brand-text-color);
+
+}
+
+.filterBillsContainer {
+    background-color: var(--background-color);
+    width: fit-content;
+    border-radius: 9999px;
+}
+
+.filterBillContent {
+    display: flex;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 9999px;
+    color: var(--secondary-text);
+    font-weight: 600;
+}
+
+
+
+
+.filterBillBackground {
+    background-color: var(--background-color);
+}
+
+.filterBill {
+    position: relative;
+    isolation: isolate;
+
+}
+
+.filterBillBackground {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--brand-color);
+    border-radius: 999px;
+}
+
+
+.tableContentWrapper {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    min-height: auto;
+    gap: 12px;
+}
+
+.tableLabe {
+    border: 1px solid var(--border-color);
+
+    border-radius: 9999px;
+    font-weight: 600;
+    color: gray;
+    background-color: var(--card-background);
+    height: 60px;
+    align-items: center;
+
+}
+
+
+
+.tableLabels {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    flex: 0 0 auto;
+    background-color: var(--card-background);
+}
+
+.tableLabel:first-child {
+    align-items: start;
+    justify-content: start;
+    padding-left: 72px;
+
+}
+
+.tableLabel {
+    padding: 8px 16px;
+    display: flex;
+    align-items: start;
+    justify-content: start;
+}
+
+.tableLabel:last-child {
+    justify-content: center;
+}
+
+.tableContent li {
+    display: flex;
+    justify-content: center;
+}
+
+
+.tableBodyWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.searchContainer {
+    display: flex;
+    gap: 8px;
+}
+
+.filterBtn {
+    color: var(--secondary-text);
+    padding: 8px;
+    border-radius: 50%;
+}
+
+.filterBtn:hover {
+    background-color: var(--hover-color);
+    color: var(--primary-text);
+}
+
+
+@media (max-width: 768px) {
+    .table{
+        padding: 14px;
+
+    }
+    .tableLabels {
+        display: none;
+    }
+
+    .searchBar input{
+        width: 100%;
+    }
+    .actionSection{
+        display: none;
+    }
+}
+
+

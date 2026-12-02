@@ -1,0 +1,253 @@
+.plans {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+
+.planHeader {
+    display: flex;
+
+    justify-content: end;
+    align-items: end;
+}
+
+
+.planBody {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+    margin-top: 24px;
+}
+
+.billingPeriod {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-self: center;
+    align-self: center;
+}
+
+
+.monthlyLabel {
+    color: var(--brand-color);
+    font-weight: 600;
+}
+
+.annuallyLabel {
+    color: var(--secondary-text);
+    font-weight: 600;
+    display: flex;
+    gap: 4px;
+}
+
+
+.savaingBadge {
+    display: flex;
+    color: var(--brand-color);
+    font-weight: 600;
+    font-size: small;
+    align-self: flex-start;
+    gap: 4px;
+}
+
+
+.savaingBadge span {
+    transform: translateY(-4px);
+    display: inline-block;
+}
+
+
+
+.plan {
+    border-radius: 16px;
+    flex-direction: column;
+    padding: 24px;
+    display: flex;
+    width: 360px;
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    gap: 32px;
+    position: relative;
+    min-height: 583px;
+}
+
+.featuredPlan {
+    border: 2px solid var(--accent-color);
+    transform: translateY(-20px);
+}
+
+.mostPopular {
+    border-radius: 9999px;
+    padding: 4px 12px;
+    position: absolute;
+    background: var(--brand-color);
+    color: var(--primary-text);
+    font-size: smaller;
+    top: -1.5px;
+    transform: translateY(-50%);
+    left: 67%;
+    font-weight: 600;
+}
+
+.namePriceContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.planName {
+    font-weight: 600;
+    font-size: large;
+}
+
+
+
+
+.planBtn {
+    background-color: #363636;
+    color: var(--primary-text);
+    font-weight: 600;
+    font-size: large;
+    padding: 8px 16px;
+    border-radius: 9999px;
+}
+
+
+.plansContainer {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+
+.featuresConatiner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-weight: 600;
+    font-size: small;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+.planDescription {
+    color: var(--secondary-text);
+
+}
+
+.planPriceContainer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+.dragItem {
+    display: flex;
+    gap: 8px;
+
+}
+
+
+.handle svg {
+    display: flex;
+    align-items: start;
+    justify-content: flex-start;
+}
+
+.cancelBtn {
+    margin-left: auto;
+}
+
+
+.dragItemContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.addingFeature {
+    padding-top: 8px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+
+}
+
+.addFeatureContainer svg {
+    opacity: 0.2;
+}
+
+
+
+.addFeatureContainer {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+
+}
+
+
+.addingFeatureInput {
+    background-color: transparent;
+    border: none;
+    width: 100%;
+}
+
+.addingFeatureBtn {
+    color: var(--brand-color);
+}
+
+.cancelBtn {
+    color: var(--secondary-text);
+
+}
+
+.cancelBtn:hover {
+    color: #9B1C1C;
+}
+
+
+
+@media (max-width: 768px) {
+    .plansContainer {
+        grid-template-columns: minmax(0, 360px);
+        justify-content: center;
+        width: 100%;
+
+    }
+
+    .plans {
+        display: grid;
+    }
+
+    .plans> :first-child {
+        grid-row: 2;
+    }
+
+    .plans> :nth-child(2) {
+        grid-row: 1;
+    }
+
+    .planBody {
+        margin-top: 0;
+    }
+
+    .plan {
+        width: 100%;
+    }
+
+    .featuredPlan {
+        transform: none;
+    }
+
+    .addPlanBtn {
+        width: 100%;
+    }
+}

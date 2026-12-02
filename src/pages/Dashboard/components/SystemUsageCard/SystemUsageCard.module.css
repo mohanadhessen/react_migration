@@ -1,0 +1,56 @@
+.systemUsageCard {
+    display: flex;
+    width: 100%;
+    height: 300px;
+}
+
+.systemUsageCard > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.systemUsageTitle {
+    font-weight: 600;
+    font-size: 1.5em;
+    line-height: 1;
+    color: var(--primary-text);
+}
+
+.halfPieChart {
+    width: 100%;
+    flex: 1;
+    min-height: 100px;
+}
+
+.progressbarBase {
+    width: 100%;
+    height: 8px;
+    background-color: var(--background-color);
+    border-radius: 9999px;
+}
+
+.progressbar {
+    width: 25%;
+    height: 8px;
+    background-color: var(--brand-color);
+    border-radius: 9999px;
+}
+
+.emailLabels {
+    display: flex;
+    justify-content: space-between;
+    font-size: small;
+    font-weight: 600;
+}
+
+.emailKpi {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.emailKpis {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}

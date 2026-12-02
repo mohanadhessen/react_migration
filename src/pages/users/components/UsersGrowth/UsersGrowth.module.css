@@ -1,0 +1,97 @@
+.usersGrowthCard {
+    display: flex;
+    width: 100%;
+    height: 300px;
+}
+
+.usersGrowthCard > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.userGrowthChart {
+    width: 100%;
+    height: 160px;
+    min-width: 0;
+}
+
+.mainCardTitle {
+    font-weight: 600;
+    font-size: 1.5em;
+    line-height: 1;
+    color: var(--primary-text);
+}
+
+.timeRangeSelection {
+    display: flex;
+    align-items: stretch;
+    height: 32px;
+    background-color: var(--background-color);
+    border-radius: 9999px;
+}
+
+.timeRangeBill {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    padding: 0 12px;
+    border-radius: 9999px;
+    color: gray;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.activeBillBackground {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-color: var(--brand-color);
+}
+
+.timeRangeContent {
+    position: relative;
+}
+
+.activeBill {
+    color: var(--brand-text-color);
+}
+
+.chartTimeStamps {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--secondary-text);
+}
+
+.chartTimeStamps li {
+    min-width: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.chartTimeStampsMobile {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .chartTimeStamps {
+        display: none;
+    }
+
+    .chartTimeStampsMobile {
+        display: flex;
+        justify-content: space-between;
+        font-size: small;
+        line-height: 1;
+        font-weight: 600;
+        color: var(--secondary-text);
+    }
+}

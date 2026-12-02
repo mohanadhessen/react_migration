@@ -1,0 +1,68 @@
+.mobileTableSekelton {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 20px;
+    border-bottom: 1px var(--border-color) dashed;
+}
+
+.mobileTableSekelton:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.tableUserInfoSkeleton {
+    display: flex;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+}
+
+.userInfoTextContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+}
+
+.userInfoTextContainer > span {
+    display: inline-flex;
+    align-items: center;
+}
+
+.moreBtnSkeletonContainer {
+    height: 40px;
+    width: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.userInfoContainer {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    min-width: 0;
+}
+
+.typeSkeleton {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.actionInfoConatiner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 20px;
+}
+
+.typeSkeleton>span,
+.actionInfoConatiner>span {
+    display: inline-flex;
+    align-items: center;
+}
