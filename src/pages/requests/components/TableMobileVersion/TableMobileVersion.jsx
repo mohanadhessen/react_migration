@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Menu } from '@mantine/core'
 import Table from '../../../../components/table/Table'
-import TableSkeleton from '../../../../components/table-skeleton/TableSkeleton'
+import MobileTableSkeleton from '../MobileTableSkeleton/MobileTableSkeleton'
 import { actionRequired as actionRequiredAsync } from '../../../../hooks/actionRequired.js'
 import { EMPTY_STATE_ICON } from '../../../../assets/icons/DashboardIcons.jsx'
 import { ELLIPSIS_ICON, DELETE_ICON, EDIT_ICON, EDITUSER_ICON } from '../../../../assets/icons/genral/GeneralIcons.jsx'
@@ -31,7 +31,11 @@ function TableMobileVersion() {
       <Table>
         <div className={styles.requestsList}>
           {actionsLoading ? (
-            Array.from({ length: 9 }, (_, index) => <TableSkeleton key={index} />)
+            <div className={styles.skeletonContainer}>
+              {Array.from({ length: 9 }, (_, index) => (
+                <MobileTableSkeleton key={index} />
+              ))}
+            </div>
           ) : actions.length > 0 ? (
             actions.map((action) => (
               <div key={action.id} className={styles.requestItem}>

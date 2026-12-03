@@ -165,3 +165,9 @@
 .emptyStateSubText {
     color: #a9a9a9;
 }
+
+.skeletonContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}

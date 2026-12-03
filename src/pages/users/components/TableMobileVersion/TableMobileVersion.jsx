@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Menu } from '@mantine/core'
 import Table from '../../../../components/table/Table'
-import TableSkeleton from '../../../../components/table-skeleton/TableSkeleton.jsx'
+import MobileTableSkeleton from '../MobileTableSkeleton/MobileTableSkeleton.jsx'
 import PrimaryBtn from '../../../../components/primary-btn/PrimaryBtn.jsx'
 import { users as usersAsync } from '../../../../hooks/users.js'
 import { PLUS_ICON } from '../../../../assets/icons/UsersIcons.jsx'
@@ -30,7 +30,7 @@ function TableMobileVersion() {
           {loading ? (
             <div className={styles.skeletonContainer}>
               {Array.from({ length: 12 }, (_, index) => (
-                <TableSkeleton key={index} />
+                <MobileTableSkeleton key={index} />
               ))}
             </div>
           ) : (

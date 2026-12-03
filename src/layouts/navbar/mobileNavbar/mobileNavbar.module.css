@@ -6,6 +6,7 @@
     border: 1px solid var(--border-color);
     padding: 12px 0 12px 0;
     height: 64px;
+    gap: 8px;
 
 }
 
@@ -14,6 +15,9 @@
     align-items: center;
     justify-content: center;
     color: var(--primary-text);
+
+    width: 100%;
+    height: 100%;
 }
 
 .mobileNav svg {
@@ -23,7 +27,13 @@
 }
 
 .mobileNavMoreBtn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     color: var(--primary-text);
+    width: 100%;
+    height: 100%;
+
 }
 
 .moreNavLinks {
@@ -32,12 +42,16 @@
     align-items: start;
     color: var(--secondary-text);
     gap: 24px;
+
+
 }
 
 .moreNavLink {
     display: flex;
     gap: 16px;
     color: var(--secondary-text);
+
+    width: 100%;
 }
 
 .active,
