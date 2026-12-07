@@ -8,7 +8,7 @@
     flex-direction: column;
     gap: 8px;
     background-color: var(--card-background);
-    min-width: 280px;
+    min-width: 260px;
 }
 
 .dashboardCardBody {

@@ -4,7 +4,8 @@ import styles from './Dashboard.module.css'
 import { useEffect, useState } from 'react'
 import DashboardCard from '../../components/dashboard-card/DashboardCard'
 import { actionRequired as actionRequiredAsync } from '../../hooks/actionRequired.js'
-import { Menu, HoverCard, CopyButton } from '@mantine/core';
+import { Menu, HoverCard, CopyButton, Modal } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
 import { Carousel } from '@mantine/carousel'
 import 'react-loading-skeleton/dist/skeleton.css';
 
@@ -23,6 +24,8 @@ import MobilePrimaryKpis from '../../components/mobilePrimaryKpis/MobilePrimaryK
 function Dashboard() {
   const [actionsLoading, setActionsLoading] = useState(false);
   const [actions, setACtions] = useState([])
+  const [opened, { open, close }] = useDisclosure(false);
+
 
 
   const COPY_ICON = <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">

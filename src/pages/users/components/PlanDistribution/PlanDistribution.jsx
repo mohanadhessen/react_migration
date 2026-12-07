@@ -56,14 +56,16 @@ function PlanDistribution() {
         {
           name: 'Access From',
           type: 'pie',
-          radius: ['58%', '90%'],
+          radius: ['65%', '90%'],
+
           avoidLabelOverlap: false,
           label: { show: false },
           emphasis: { label: { show: false } },
           labelLine: { show: false },
           itemStyle: {
             borderColor: '#2B2B2B',
-            borderWidth: 4
+            borderWidth: 4,
+            borderRadius: 4,
           },
           data: DATA
         }

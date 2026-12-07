@@ -10,11 +10,11 @@
     gap: 24px;
 }
 
-.primaryKpis > * {
+.primaryKpis>* {
     height: 300px;
 }
 
-.primaryKpis > :first-child {
+.primaryKpis> :first-child {
     box-sizing: border-box;
     width: fit-content;
     max-width: 100%;
@@ -277,18 +277,30 @@
 .mobileTable {
     display: none;
 }
+.users > .newUserMobilebtn {
+    display: none;
+}
 
 @media (max-width: 768px) {
     .primaryKpis {
         display: none;
     }
+
     .mobilePrimaryKpis {
         display: block;
     }
+
     .desktopTable {
         display: none;
     }
+
     .mobileTable {
         display: block;
     }
+
+    .users > .newUserMobilebtn {
+        display: flex;
+        width: 100%;
+    }
+
 }

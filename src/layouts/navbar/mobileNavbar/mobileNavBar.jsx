@@ -36,9 +36,9 @@ function MobileNavBar() {
 
             <div className={styles.moreNavLinks}>
                 <Box w={40} h={4} bg="#555" mx="auto" mb="sm" style={{ borderRadius: 999 }} />
-                <NavLink to="/admin/plans" className={({ isActive }) => isActive ? `${styles.moreNavLink} ${styles.active}` : styles.moreNavLink}>{({ isActive }) => <>{isActive ? NavbarIcons.CLIPBOARD_ICON_FILLED : NavbarIcons.PLANS_ICON}<span>Plans</span></>}</NavLink>
-                <NavLink to="/admin/finance" className={({ isActive }) => isActive ? `${styles.moreNavLink} ${styles.active}` : styles.moreNavLink}>{({ isActive }) => <>{isActive ? NavbarIcons.SOLID_FINANCE_ICON : NavbarIcons.FINANCE_ICON}<span>Finance</span></>}</NavLink>
-                <NavLink to="/admin/settings" end className={({ isActive }) => isActive ? `${styles.moreNavLink} ${styles.active}` : styles.moreNavLink}>{({ isActive }) => <>{isActive ? NavbarIcons.SOLID_SETTINGS_ICON : NavbarIcons.SETTING_ICON}<span>Settings</span></>}</NavLink>
+                <NavLink onClick={close} to="/admin/plans" className={({ isActive }) => isActive ? `${styles.moreNavLink} ${styles.active}` : styles.moreNavLink}>{({ isActive }) => <>{isActive ? NavbarIcons.CLIPBOARD_ICON_FILLED : NavbarIcons.PLANS_ICON}<span>Plans</span></>}</NavLink>
+                <NavLink onClick={close} to="/admin/finance" className={({ isActive }) => isActive ? `${styles.moreNavLink} ${styles.active}` : styles.moreNavLink}>{({ isActive }) => <>{isActive ? NavbarIcons.SOLID_FINANCE_ICON : NavbarIcons.FINANCE_ICON}<span>Finance</span></>}</NavLink>
+                <NavLink onClick={close} to="/admin/settings" end className={({ isActive }) => isActive ? `${styles.moreNavLink} ${styles.active}` : styles.moreNavLink}>{({ isActive }) => <>{isActive ? NavbarIcons.SOLID_SETTINGS_ICON : NavbarIcons.SETTING_ICON}<span>Settings</span></>}</NavLink>
             </div>
         </Drawer>
         <button className={styles.mobileNavMoreBtn} onClick={open}>{MORE_ICON}</button>
