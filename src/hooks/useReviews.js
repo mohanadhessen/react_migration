@@ -87,7 +87,7 @@ export function useReviews() {
     const timer = setTimeout(() => {
       setReviews(REVIEWS)
       setReviewsLoading(false)
-    }, 100000)
+    }, 1000)
 
     return () => clearTimeout(timer)
   }, [])

@@ -1,0 +1,73 @@
+.mobileTableSkeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px var(--border-color) dashed;
+}
+
+.mobileTableSkeleton:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.userInfoContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.tableUserInfoSkeleton {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.userInfoTextContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+}
+
+.userInfoTextContainer > span {
+  display: inline-flex;
+  align-items: center;
+}
+
+.amountSkeletonContainer {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.detailsSkeleton {
+  display: flex;
+  align-items: center;
+}
+
+.infoContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 20px;
+}
+
+.typeSkeleton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.typeSkeleton > span,
+.detailsSkeleton > span,
+.infoContainer > span {
+  display: inline-flex;
+  align-items: center;
+}

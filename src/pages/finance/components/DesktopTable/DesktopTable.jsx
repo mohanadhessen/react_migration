@@ -1,30 +1,12 @@
-import { useEffect, useState } from 'react'
 import styles from './DesktopTable.module.css'
 import Table from '../../../../components/table/Table'
 import TableSkeleton from '../../../../components/table-skeleton/TableSkeleton'
-import { payments as paymentsAsync } from '../../../../hooks/payments'
+import { PLUS_ICON } from '../../../../assets/icons/UsersIcons.jsx'
+import PrimaryBtn from '../../../../components/primary-btn/PrimaryBtn.jsx'
 
-function DesktopTable() {
-  const [payments, setPayments] = useState([])
-  const [paymentsLoading, setPaymentsLoading] = useState(true)
-
-  useEffect(() => {
-    let active = true
-
-    async function loadPayments() {
-      const results = await paymentsAsync()
-      if (active) {
-        setPayments(results.items)
-        setPaymentsLoading(false)
-      }
-    }
-
-    loadPayments()
-    return () => { active = false }
-  }, [])
-
+function DesktopTable({ payments, paymentsLoading }) {
   return (
-    <Table tableLabels={['Name', 'Status', 'Details', 'Amount', 'Submitted']} columnTemplate="2fr 1fr 1.5fr 1fr 1fr">
+    <Table tableLabels={['Name', 'Status', 'Details', 'Amount', 'Submitted']} columnTemplate="2fr 1fr 1.5fr 1fr 1fr" actions={<PrimaryBtn>{PLUS_ICON} New Record</PrimaryBtn>}>
       {paymentsLoading ? (
         Array.from({ length: 9 }, (_, index) => <TableSkeleton key={index} columnTemplate="2fr 1fr 1.5fr 1fr 1fr" />)
       ) : payments.length > 0 ? (
