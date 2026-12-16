@@ -7,7 +7,8 @@
     padding: 12px 0 12px 0;
     height: 72px;
     gap: 8px;
-border-radius: 999px;
+    padding-bottom: max(0px, calc(34px - env(safe-area-inset-bottom)));
+    padding-top: max(0px, calc(34px - env(safe-area-inset-bottom)));
 }
 
 .link {
@@ -46,7 +47,7 @@ border-radius: 999px;
     align-items: start;
     color: var(--secondary-text);
     gap: 24px;
-
+    padding-bottom: calc(env(safe-area-inset-bottom) + 24px);
 
 }
 
