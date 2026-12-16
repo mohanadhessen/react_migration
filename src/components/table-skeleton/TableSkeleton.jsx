@@ -5,9 +5,9 @@ import styles from './TableSkeleton.module.css'
 
 
 
-function TableSkeleton() {
+function TableSkeleton({ columnTemplate }) {
   return (
-    <ul className={styles.tableSkeleton}>
+    <ul className={styles.tableSkeleton} style={columnTemplate ? { gridTemplateColumns: columnTemplate } : undefined}>
       <li className={styles.userSkeleton}>
         <Skeleton width={40} height={40} circle baseColor="var(--skeleton-color)" highlightColor="var(--skeleton-highlight-color)" />
         <div className={styles.userSkeletonText}>
@@ -15,9 +15,9 @@ function TableSkeleton() {
           <Skeleton height={14} width="80%" borderRadius={8} baseColor="var(--skeleton-color)" highlightColor="var(--skeleton-highlight-color)" />
         </div>
       </li>
-      <li><Skeleton height={24} width={90} borderRadius={8} baseColor="var(--skeleton-color)" highlightColor="var(--skeleton-highlight-color)" /></li>
-      <li><Skeleton height={24} width={90} borderRadius={8} baseColor="var(--skeleton-color)" highlightColor="var(--skeleton-highlight-color)" /></li>
-      <li><Skeleton height={24} width={90} borderRadius={8} baseColor="var(--skeleton-color)" highlightColor="var(--skeleton-highlight-color)" /></li>
+      <li><Skeleton height={18} width={90} borderRadius={8} baseColor="var(--skeleton-color)" highlightColor="var(--skeleton-highlight-color)" /></li>
+      <li><Skeleton height={18} width={90} borderRadius={8} baseColor="var(--skeleton-color)" highlightColor="var(--skeleton-highlight-color)" /></li>
+      <li><Skeleton height={18} width={90} borderRadius={8} baseColor="var(--skeleton-color)" highlightColor="var(--skeleton-highlight-color)" /></li>
       <li>
         <div className={styles.actionsSkeleton}>
           <Skeleton height={6} width={24} borderRadius={9999} baseColor="var(--skeleton-color)" highlightColor="var(--skeleton-highlight-color)" />
