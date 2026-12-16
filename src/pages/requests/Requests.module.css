@@ -7,6 +7,18 @@
     gap: 24px;
 }
 
+.requests > section:last-child {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+.desktopTable {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
 
 .kpis {
     display: flex;

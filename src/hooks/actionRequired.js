@@ -2,6 +2,24 @@
 
 import { TEST_USERS } from './dropDownSearch'
 
+const REVIEW_COMMENTS = [
+    "The team explained each step clearly and answered all of my questions.",
+    "The process was straightforward, and I received a helpful update along the way.",
+    "Great service overall. The staff were professional and easy to work with.",
+    "I appreciated the quick response and the clear guidance throughout the process.",
+    "The service met my expectations, and the team followed up when they said they would.",
+    "Everything was handled smoothly, from the first inquiry to the final update.",
+    "The team was knowledgeable and helped me understand the available options.",
+    "Communication was good, and my request was handled with care.",
+    "A positive experience. The instructions were clear and easy to follow.",
+    "The staff were courteous, and I received the information I needed.",
+    "The process went well, though a little more frequent communication would help.",
+    "I am satisfied with the support and the attention given to my request.",
+    "The team was responsive and made the whole experience much easier.",
+    "Helpful service and clear answers. I would be happy to use it again.",
+    "My experience was smooth, and the team kept me informed at every stage.",
+]
+
 const TEST_ACTION = {
     items: [
         {
@@ -228,7 +246,7 @@ const TEST_ACTION = {
                 review: isRequest ? null : {
                     review_id: `0194b3extra${index}`,
                     stars: (index % 5) + 1,
-                    review_text: "Test review action.",
+                    review_text: REVIEW_COMMENTS[index % REVIEW_COMMENTS.length],
                     is_published: index % 2 === 0,
                 },
             };

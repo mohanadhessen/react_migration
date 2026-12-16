@@ -1,2 +1,50 @@
 .finance {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  gap: 24px;
+}
+
+.dashboardCardContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.table {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.kpis {
+  display: flex;
+  gap: 24px;
+}
+
+.kpis > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.cardTitle {
+  color: var(--secondary-text);
+  font-size: small;
+  font-weight: 600;
+}
+
+.mobileKpis {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .kpis {
+    display: none;
+  }
+
+  .mobileKpis {
+    display: block;
+  }
 }

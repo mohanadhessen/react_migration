@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import * as echarts from 'echarts'
-import DashboardCard from '../../../components/dashboard-card/DashboardCard'
-import styles from './SystemUsageCard/SystemUsageCard.module.css'
+import DashboardCard from '../../../../components/dashboard-card/DashboardCard'
+import styles from './SystemUsageCard.module.css'
 
 function SystemUsageCard() {
   const halfPieChartRef = useRef(null)

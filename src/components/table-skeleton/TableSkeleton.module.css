@@ -1,22 +1,23 @@
 .tableSkeleton {
     display: grid;
     grid-template-columns: 2fr repeat(4, minmax(0, 1fr));
-    justify-content: center;
     align-items: center;
     width: 100%;
     min-height: 56px;
     box-sizing: border-box;
-    padding: 0;
+    padding: 12px 16px;
+    border-bottom: 1px dashed var(--border-color);
 }
 
+.tableSkeleton:last-child {
+    border-bottom: none;
+}
 
 
 
 .tableSkeleton > li {
     display: flex;
-    justify-content: start;
     align-items: center;
-    padding: 8px 16px;
 }
 
 
@@ -31,7 +32,6 @@
 
 .tableSkeleton > li:first-child {
     justify-content: flex-start;
-    padding: 8px 16px;
 }
 
 .userSkeleton {

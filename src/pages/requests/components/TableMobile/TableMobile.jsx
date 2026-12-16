@@ -1,47 +1,24 @@
-import { useEffect, useState } from 'react'
 import { Menu } from '@mantine/core'
 import Table from '../../../../components/table/Table'
 import MobileTableSkeleton from '../MobileTableSkeleton/MobileTableSkeleton'
-import { actionRequired as actionRequiredAsync } from '../../../../hooks/actionRequired.js'
-import { EMPTY_STATE_ICON, STAR_ICON } from '../../../../assets/icons/DashboardIcons.jsx'
+import { EMPTY_STATE_ICON } from '../../../../assets/icons/DashboardIcons.jsx'
 import { ELLIPSIS_ICON, DELETE_ICON, EDIT_ICON, EDITUSER_ICON } from '../../../../assets/icons/genral/GeneralIcons.jsx'
-import styles from './TableMobileVersion.module.css'
+import styles from './TableMobile.module.css'
 
-function TableMobileVersion() {
-  const [reviewsLoading, setReviewsLoading] = useState(true)
-  const [reviews, setReviews] = useState([])
-
-  useEffect(() => {
-    let active = true
-
-    async function loadReviews() {
-      const results = await actionRequiredAsync()
-      if (active) {
-        setReviews(results.items.filter((action) => action.type === 'review'))
-        setReviewsLoading(false)
-      }
-    }
-
-    loadReviews()
-    return () => { active = false }
-  }, [])
-
+function TableMobile({ actions, actionsLoading }) {
   return (
     <div className={styles.tableMobileVersion}>
       <Table>
-        <div className={styles.reviewsList}>
-          {reviewsLoading ? (
+        <div className={styles.requestsList}>
+          {actionsLoading ? (
             <div className={styles.skeletonContainer}>
               {Array.from({ length: 9 }, (_, index) => (
                 <MobileTableSkeleton key={index} />
               ))}
             </div>
-          ) : reviews.length > 0 ? (
-            reviews.map((action) => (
-              <div
-                key={action.id}
-                className={`${styles.reviewItem} ${action.review.is_published ? '' : styles.notActive}`}
-              >
+          ) : actions.length > 0 ? (
+            actions.map((action) => (
+              <div key={action.id} className={styles.requestItem}>
                 <div className={styles.userInfoSection}>
                   <div className={styles.avatarSection}>
                     <div className={styles.userIcon}>
@@ -89,23 +66,13 @@ function TableMobileVersion() {
                   </div>
                 </div>
 
-                {action.review.review_text && (
-                  <p className={styles.reviewSnippet}>{action.review.review_text}</p>
-                )}
-
                 <div className={styles.infoContainer}>
                   <div className={styles.infoWrapper}>
-                    <div className={styles.reviewStatus}>
-                      <div
-                        className={styles.circle}
-                        style={{
-                          backgroundColor: action.review.is_published ? 'var(--positive-text)' : 'var(--secondary-text)',
-                        }}
-                      />
-                      {action.review.is_published ? 'Published' : 'Hidden'}
+                    <div className={styles.actionType}>
+                      <div className={styles.circle} style={{ backgroundColor: '#3F72AF' }} /> Request
                     </div>
-                    <div className={styles.stars}>
-                      {STAR_ICON} {action.review.stars}/5
+                    <div className={styles.requestDetails}>
+                      {action.request.service_type}
                     </div>
                   </div>
 
@@ -126,7 +93,7 @@ function TableMobileVersion() {
               {EMPTY_STATE_ICON}
               <div className={styles.emptyStateText}>
                 <p className={styles.emptyStateMainText}>You&apos;re all caught up</p>
-                <p className={styles.emptyStateSubText}>No pending reviews</p>
+                <p className={styles.emptyStateSubText}>No pending requests</p>
               </div>
             </div>
           )}
@@ -136,4 +103,4 @@ function TableMobileVersion() {
   )
 }
 
-export default TableMobileVersion
+export default TableMobile

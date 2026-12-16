@@ -50,6 +50,45 @@ border-radius: 999px;
 
 }
 
+.drawerOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background-color: rgb(0 0 0 / 45%);
+}
+
+.drawerContent {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 201;
+    padding: 16px 24px calc(24px + env(safe-area-inset-bottom));
+    border-radius: 24px 24px 0 0;
+    outline: none;
+    background-color: var(--top-card-background);
+    color: var(--primary-text);
+}
+
+.drawerTitle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+.drawerHandle {
+    display: block;
+    width: 40px;
+    height: 4px;
+    margin: 0 auto 16px;
+    border-radius: 999px;
+    background-color: #555;
+}
+
 .moreNavLink {
     display: flex;
     gap: 16px;

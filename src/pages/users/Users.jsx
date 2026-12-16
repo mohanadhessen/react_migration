@@ -12,7 +12,7 @@ import PlanDistribution from './components/PlanDistribution/PlanDistribution.jsx
 import UsersGrowth from './components/UsersGrowth/UsersGrowth.jsx'
 import MobilePrimaryKpis from '../../components/mobilePrimaryKpis/MobilePrimaryKpis.jsx'
 import { Carousel } from '@mantine/carousel'
-import TableMobileVersion from './components/TableMobileVersion/TableMobileVersion.jsx'
+import TableMobile from './components/TableMobile/TableMobile.jsx'
 
 const LABELS = ["User", "Plan", "Status", "Joined", "Actions"];
 
@@ -120,7 +120,7 @@ function Users() {
           </Table>
         </div>
         <div className={styles.mobileTable}>
-          <TableMobileVersion/>
+          <TableMobile/>
         </div>
       </section>
     </main >

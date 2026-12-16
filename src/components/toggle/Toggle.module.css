@@ -4,6 +4,12 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
+}
+
+.noticicationHeaderText {
+  flex: 1;
+  min-width: 0;
 }
 
 .noticicationHeaderText p {
@@ -12,10 +18,7 @@
 
 .langaugeTextMain {
   color: var(--primary-text);
-}
-
-.langaugeTextSub {
-  font-size: small;
+  
 }
 
 .toggleExample {

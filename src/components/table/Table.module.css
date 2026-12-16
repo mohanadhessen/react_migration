@@ -7,7 +7,7 @@
     flex-direction: column;
     min-height: 0;
     background-color: var(--card-background);
-    gap: 24px;
+    gap: 12px;
 }
 
 .TableHeader {
@@ -103,21 +103,20 @@
 
 .tableContentWrapper {
     display: flex;
-    flex: 0 0 auto;
+    flex: 1 1 auto;
     flex-direction: column;
-    min-height: auto;
-    gap: 12px;
+    min-height: 0;
+
 }
 
 .tableLabe {
-    border: 1px solid var(--border-color);
-
-    border-radius: 9999px;
+    border-bottom: 1px solid var(--border-color);
     font-weight: 600;
     color: gray;
     background-color: var(--card-background);
-    height: 60px;
+    padding-bottom: 4px;
     align-items: center;
+    padding: 10px 16px;
 
 }
 
@@ -131,21 +130,15 @@
     background-color: var(--card-background);
 }
 
-.tableLabel:first-child {
-    align-items: start;
-    justify-content: start;
-    padding-left: 72px;
-
-}
 
 .tableLabel {
-    padding: 8px 16px;
+  
     display: flex;
     align-items: start;
     justify-content: start;
 }
 
-.tableLabel:last-child {
+.actionLabel {
     justify-content: center;
 }
 
@@ -157,8 +150,9 @@
 
 .tableBodyWrapper {
     display: flex;
+    flex: 1 1 auto;
     flex-direction: column;
-    gap: 6px;
+    min-height: 0;
 }
 
 .searchContainer {
@@ -179,20 +173,20 @@
 
 
 @media (max-width: 768px) {
-    .table{
+    .table {
         padding: 14px;
 
     }
+
     .tableLabels {
         display: none;
     }
 
-    .searchBar input{
+    .searchBar input {
         width: 100%;
     }
-    .actionSection{
+
+    .actionSection {
         display: none;
     }
 }
-
-

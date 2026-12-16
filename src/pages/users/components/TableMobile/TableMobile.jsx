@@ -6,9 +6,9 @@ import PrimaryBtn from '../../../../components/primary-btn/PrimaryBtn.jsx'
 import { users as usersAsync } from '../../../../hooks/users.js'
 import { PLUS_ICON } from '../../../../assets/icons/UsersIcons.jsx'
 import { ELLIPSIS_ICON, DELETE_ICON, PAUSE_ICON, PLAY_ICON, EDIT_ICON, EDITUSER_ICON } from '../../../../assets/icons/genral/GeneralIcons.jsx'
-import styles from './TableMobileVersion.module.css'
+import styles from './TableMobile.module.css'
 
-function TableMobileVersion() {
+function TableMobile() {
   const [loading, setLoading] = useState(true)
   const [users, setUsers] = useState([])
 
@@ -122,4 +122,4 @@ function TableMobileVersion() {
   )
 }
 
-export default TableMobileVersion
+export default TableMobile

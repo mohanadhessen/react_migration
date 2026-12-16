@@ -1,8 +1,6 @@
 import { RIGHT_ICON, LANGUAGE_ICON, THEME_ICON, NOTIFICATION_ICON } from '../../assets/icons/SettingsIcons.jsx'
 import styles from './Settings.module.css'
-import Accordion from '@mui/material/Accordion'
-import AccordionSummary from '@mui/material/AccordionSummary'
-import AccordionDetails from '@mui/material/AccordionDetails'
+import { Accordion } from '@mantine/core'
 import { useEffect, useState } from "react";
 import darkThemePage from '../../assets/darkThemePage.svg'
 import lightThemePage from '../../assets/lightThemePage.svg'
@@ -21,6 +19,7 @@ function Settings() {
   );
 
   const [lang, setLang] = useState("en");
+  const [activeAccordion, setActiveAccordion] = useState(null);
 
   useEffect(() => {
     localStorage.setItem("theme", selected);
@@ -56,10 +55,14 @@ function Settings() {
         <div className={styles.settingsGroup}>
           <p>General settings</p>
           <div className={styles.AccordionWraper}>
-            <div className={styles.accordingContainer}>
-
-              <Accordion>
-                <AccordionSummary expandIcon={RIGHT_ICON}>
+            <Accordion
+              variant='default'
+              chevron={RIGHT_ICON}
+              value={activeAccordion}
+              onChange={setActiveAccordion}
+            >
+              <Accordion.Item className={styles.accordingContainer} value='language'>
+                <Accordion.Control>
                   <div className={styles.accordingBody}>
                     {LANGUAGE_ICON}
                     <div className={styles.accordingText}>
@@ -71,13 +74,13 @@ function Settings() {
                       </p>
                     </div>
                   </div>
-                </AccordionSummary>
-                <AccordionDetails>
+                </Accordion.Control>
+                <Accordion.Panel>
                   <div className={styles.lanaugeContainer}>
                     <label className={styles.englishContainer}>
                       <div className={styles.langaugeTextConatiner}>
                         <p className={styles.langaugeTextMain}>English</p>
-                        <p className={styles.langaugeTextSub}>English</p>
+
                       </div>
                       <Radio name='language' value='en' checked={lang === 'en'} onChange={(e) => setLang(e.target.value)} />
                     </label>
@@ -85,21 +88,18 @@ function Settings() {
                     <label className={styles.englishContainer}>
                       <div className={styles.langaugeTextConatiner}>
                         <p className={styles.langaugeTextMain}>العربية</p>
-                        <p className={styles.langaugeTextSub}>Arabic</p>
+
                       </div>
                       <Radio name='language' value='ar' checked={lang === 'ar'} onChange={(e) => setLang(e.target.value)} />
                     </label>
 
                   </div>
-                </AccordionDetails>
-              </Accordion>
+                </Accordion.Panel>
+              </Accordion.Item>
 
 
-            </div>
-            <div className={styles.accordingContainer}>
-
-              <Accordion>
-                <AccordionSummary expandIcon={RIGHT_ICON}>
+              <Accordion.Item className={styles.accordingContainer} value='theme'>
+                <Accordion.Control>
                   <div className={styles.accordingBody}>
                     {THEME_ICON}
                     <div className={styles.accordingText}>
@@ -111,8 +111,8 @@ function Settings() {
                       </p>
                     </div>
                   </div>
-                </AccordionSummary>
-                <AccordionDetails>
+                </Accordion.Control>
+                <Accordion.Panel>
                   <div className={styles.themeConatiner}>
                     <button className={styles.themeOption} onClick={() => setSelected('dark')}>
                       <div className={`${styles.themeContainer} ${selected === 'dark' ? styles.selected : ''}`}><img src={darkThemePage} alt="" /></div>
@@ -127,15 +127,12 @@ function Settings() {
                       <span className={selected === 'system' ? styles.selectedText : ''}>System</span>
                     </button>
                   </div>
-                </AccordionDetails>
-              </Accordion>
+                </Accordion.Panel>
+              </Accordion.Item>
 
 
-            </div>
-            <div className={styles.accordingContainer}>
-
-              <Accordion>
-                <AccordionSummary expandIcon={RIGHT_ICON}>
+              <Accordion.Item className={styles.accordingContainer} value='notifications'>
+                <Accordion.Control>
                   <div className={styles.accordingBody}>
                     {NOTIFICATION_ICON}
                     <div className={styles.accordingText}>
@@ -148,23 +145,23 @@ function Settings() {
                       </p>
                     </div>
                   </div>
-                </AccordionSummary>
-                <AccordionDetails>
+                </Accordion.Control>
+                <Accordion.Panel>
 
 
                   <div className={styles.toggleContainer}>
-                    <Toggle mainText="All notifications" subText="Turn every notification on or off" />
-                    <Toggle mainText="email alerts" subText="Send emails along with notifications" />
-                    <Toggle mainText="New user" subText="Get notified when a new user registers" />
-                    <Toggle mainText="New subscription" subText="Get notified when a user subscribes to a plan" />
-                    <Toggle mainText="New review" subText="Get notified when a user submits a review" />
-                    <Toggle mainText="New request" subText="Get notified when a new request is submitted" />
+                    <Toggle mainText="All notifications" />
+                    <Toggle mainText="email alerts" />
+                    <Toggle mainText="New user" />
+                    <Toggle mainText="New subscription" />
+                    <Toggle mainText="New review" />
+                    <Toggle mainText="New request" />
                   </div>
-                </AccordionDetails>
-              </Accordion>
+                </Accordion.Panel>
+              </Accordion.Item>
 
 
-            </div>
+            </Accordion>
           </div>
         </div>
       </div>

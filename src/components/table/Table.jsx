@@ -1,5 +1,4 @@
 import { FILTER_IOCN, SEARCH_ICON } from '../../assets/icons/TableIcons.jsx'
-import { useState } from 'react'
 import styles from './Table.module.css'
 
 
@@ -8,8 +7,6 @@ import styles from './Table.module.css'
 
 
 function Table({ tableLabels, children, actions, columnTemplate }) {
-  const [currentFilter, setCurrentFilter] = useState("All")
-
   return (
     <div className={styles.table}>
       <div className={styles.TableHeader}>
@@ -30,7 +27,7 @@ function Table({ tableLabels, children, actions, columnTemplate }) {
         {tableLabels && <div className={styles.tableLabels}>
           <ul className={styles.tableLabe} style={{ display: 'grid', gridTemplateColumns: columnTemplate || `2fr repeat(${tableLabels.length - 1}, minmax(0, 1fr))` }}>
             {tableLabels.map((tableLabel) => (
-              <li className={styles.tableLabel} key={tableLabel}>{tableLabel}</li>
+              <li className={`${styles.tableLabel} ${tableLabel == "Actions" ? styles.actionLabel : ""}`} key={tableLabel} >{tableLabel}</li>
             ))}
           </ul>
         </div>}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import Table from '../../../../components/table/Table'
-import styles from './TableMobileVersion.module.css'
+import styles from './TableMobile.module.css'
 import { actionRequired as actionRequiredAsync } from '../../../../hooks/actionRequired.js'
 import { Menu } from '@mantine/core';
 import { ELLIPSIS_ICON, DELETE_ICON } from '../../../../assets/icons/genral/GeneralIcons.jsx'
@@ -8,7 +8,7 @@ import { STAR_ICON } from '../../../../assets/icons/DashboardIcons.jsx';
 import MobileTableSekelton from '../MobileTableSekelton/MobileTableSekelton.jsx';
 
 
-function TableMobileVersion() {
+function TableMobile() {
   const [actionsLoading, setActionsLoading] = useState(false);
   const [actions, setACtions] = useState([])
 
@@ -105,4 +105,4 @@ function TableMobileVersion() {
   </div>
 }
 
-export default TableMobileVersion
+export default TableMobile

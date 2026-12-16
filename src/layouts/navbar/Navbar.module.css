@@ -1,4 +1,9 @@
-﻿.desktopNavContainer {
+﻿.navbar {
+    width: 250px;
+    flex-shrink: 0;
+}
+
+.desktopNavContainer {
     display: flex;
     flex-direction: column;
     width: 250px;
@@ -6,8 +11,9 @@
     border-right: 1px solid var(--border-color);
     padding: 0 16px 16px 16px;
     gap: 24px;
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
     background-color: var(--card-background);
 }
 

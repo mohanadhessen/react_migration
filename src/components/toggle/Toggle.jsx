@@ -35,15 +35,14 @@ function ToggleHealper({ isOn, setIsOn }) {
 
 
 
-function Toggle({ mainText = "", subText = "", isOn, setIsOn }) {
+function Toggle({ mainText = "", isOn, setIsOn }) {
   return (
     <div className={styles.toggle}>
       <div className={styles.noticicationContainer}>
         <div className={styles.noticicationHeader}>
-          {(mainText || subText) && (
+          {mainText && (
             <div className={styles.noticicationHeaderText}>
-              {mainText && <p className={styles.langaugeTextMain}>{mainText}</p>}
-              {subText && <p className={styles.langaugeTextSub}>{subText}</p>}
+              <p className={styles.langaugeTextMain}>{mainText}</p>
             </div>
           )}
           <ToggleHealper isOn={isOn} setIsOn={setIsOn} />

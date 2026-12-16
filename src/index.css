@@ -16,7 +16,7 @@
   --positive-text: #166534;
   --negative-bg: #F9DEDE;
   --negative-text: #9B1C1C;
-
+ --warning-bg: #FAF0D4;
   --hover-color: #f0f0f0;
 
 
@@ -44,6 +44,9 @@
   --positive-text: #08441C;
   --negative-bg: #7B3737;
   --negative-text: #440808;
+  --warning-bg: #8A6A14;
+
+
 
   --top-card-background: #3B3B3B;
 
@@ -130,14 +133,15 @@ html {
 
 
 @media (max-width: 768px) {
+
   html,
   body {
-    scrollbar-width: none; 
-    -ms-overflow-style: none; 
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
 
   html::-webkit-scrollbar,
   body::-webkit-scrollbar {
-    display: none; 
+    display: none;
   }
 }

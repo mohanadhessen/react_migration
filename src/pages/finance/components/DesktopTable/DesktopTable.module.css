@@ -1,0 +1,181 @@
+.tableitem {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr 1fr 1fr;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.tableitem:hover {
+  background-color: var(--hover-color);
+}
+
+.tableitem > li {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+
+}
+
+.tableitem:last-child {
+    border-bottom: none;
+}
+
+.userInfoContainer {
+  gap: 16px;
+  font-weight: 600;
+}
+
+.userIcon {
+  display: flex;
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--brand-color);
+  color: var(--brand-text-color);
+}
+
+.userText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.companyName,
+.userEmail {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.userEmail {
+  color: gray;
+  font-size: smaller;
+  font-weight: 400;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: small;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.statusDot {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border-radius: 50%;
+}
+
+.paid {
+  background-color: var(--positive-bg);
+}
+
+.pending {
+  background-color: var(--warning-bg);
+}
+
+.failed {
+  background-color: var(--negative-bg);
+}
+
+.canceled,
+.cancelled {
+  background-color: var(--secondary-text);
+}
+
+.paymentDetails {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start !important;
+  font-weight: 600;
+}
+
+.billingCycle {
+  color: var(--secondary-text);
+  font-size: smaller;
+  font-weight: 400;
+  text-transform: capitalize;
+}
+
+.amount {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.createdAt {
+  color: gray;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.enter {
+  animation: enterUp 450ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(min(var(--i, 0), 10) * 45ms);
+}
+
+.failedPayment {
+  opacity: 0.5;
+}
+
+.failedPayment.enter {
+  animation-name: enterUpFailed;
+}
+
+@keyframes enterUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes enterUpFailed {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 0.5; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter {
+    animation: enterFade 200ms both;
+    animation-delay: 0ms;
+  }
+
+  .failedPayment.enter {
+    animation-name: enterFadeFailed;
+  }
+}
+
+@keyframes enterFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes enterFadeFailed {
+  from { opacity: 0; }
+  to { opacity: 0.5; }
+}
+
+.tableEmptyStateContainer {
+  display: flex;
+  min-height: 200px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.emptyStateMainText {
+  font-size: x-large;
+}
+
+.emptyStateSubText {
+  color: #a9a9a9;
+}

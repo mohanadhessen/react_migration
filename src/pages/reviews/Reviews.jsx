@@ -1,40 +1,23 @@
 import styles from './Reviews.module.css'
 import DashboardCard from '../../components/dashboard-card/DashboardCard'
-import { useEffect, useState } from 'react'
+import { useReviews } from '../../hooks/useReviews'
 import { EMPTY_STATE_ICON, STAR_ICON } from '../../assets/icons/DashboardIcons.jsx'
 import { ELLIPSIS_ICON, DELETE_ICON, EDIT_ICON, EDITUSER_ICON } from '../../assets/icons/genral/GeneralIcons.jsx'
-import { actionRequired as actionRequiredAsync } from '../../hooks/actionRequired'
 import { CopyButton, HoverCard, Menu } from '@mantine/core'
 import Table from '../../components/table/Table'
-import TableSkeleton from '../../components/table-skeleton/TableSkeleton'
-import TableMobileVersion from './components/TableMobileVersion/TableMobileVersion.jsx'
+import DesktopMobileSkeleton from './components/DesktopMobileSkeleton/DesktopMobileSkeleton'
+import TableMobile from './components/TableMobile/TableMobile.jsx'
 import MobileKpis from '../../components/mobileKpis/MobileKpis.jsx'
 import { Carousel } from '@mantine/carousel'
+import ActionDetailsModal from '../../components/modal/ActionDetailsModal'
 
 function Reviews() {
-  const [reviews, setReviews] = useState([])
-  const [reviewsLoading, setReviewsLoading] = useState(true)
+  const { reviews, reviewsLoading } = useReviews()
 
   const COPY_ICON = <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path d="M0 0h24v24H0z" fill="none" /><path fill="currentColor" d="M20 2H10c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m0 12H10V4h10z" /><path fill="currentColor" d="M14 20H4V10h2V8H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2v-2h-2z" /></svg>
   const COPY_CHECK_ICON = <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path d="M0 0h24v24H0z" fill="none" /><path fill="currentColor" d="M8.5 18A2.5 2.5 0 0 1 6 15.5V8H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2v-2z" /><path fill="currentColor" d="M20 2H10c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m-1.29 5.71L14 12.42l-2.71-2.71l-1-1L11.7 7.3l1 1l1.29 1.29l3.29-3.29l1-1l1.41 1.41l-1 1Z" /></svg>
   const EMAIL_ICON = <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32"><path d="M0 0h32v32H0z" fill="none" /><path fill="currentColor" d="M28 6H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h24a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2m-2.2 2L16 14.78L6.2 8ZM4 24V8.91l11.43 7.91a1 1 0 0 0 1.14 0L28 8.91V24Z" /></svg>
   const PHONE_ICON = <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path d="M0 0h24v24H0z" fill="none" /><path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10.554 6.24L7.171 2.335c-.39-.45-1.105-.448-1.558.006L2.831 5.128c-.828.829-1.065 2.06-.586 3.047a29.2 29.2 0 0 0 13.561 13.58c.986.479 2.216.242 3.044-.587l2.808-2.813c.455-.455.456-1.174.002-1.564l-3.92-3.365c-.41-.352-1.047-.306-1.458.106l-1.364 1.366a.46.46 0 0 1-.553.088a14.56 14.56 0 0 1-5.36-5.367a.46.46 0 0 1 .088-.554l1.36-1.361c.412-.414.457-1.054.101-1.465" /></svg>
-
-  useEffect(() => {
-    let active = true
-
-    async function loadReviews() {
-      const results = await actionRequiredAsync()
-      if (active) {
-        setReviews(results.items.filter((action) => action.type === 'review'))
-        setReviewsLoading(false)
-      }
-    }
-
-    loadReviews()
-    return () => { active = false }
-  }, [])
-
 
   return <main className={styles.reviews}>
     <section className={styles.dashboardCardContainer}>
@@ -65,8 +48,9 @@ function Reviews() {
       <div className={styles.quickActionSectionBoadyContent}>
         <div className={styles.desktopTable}>
           <Table tableLabels={['Name', 'Status', 'Details', 'Date', 'Actions']} columnTemplate="2fr 1fr 2fr 0.7fr 1fr">
-          {reviewsLoading ? Array.from({ length: 9 }, (_, index) => <TableSkeleton key={index} />) : reviews.length > 0 ? reviews.map((action, index) => (
-            <ul key={action.user.hash_id} className={`${styles.tableitem} ${styles.enter} ${action.review.is_published ? '' : styles.notActive}`} style={{ '--i': index }}>
+          {reviewsLoading ? <DesktopMobileSkeleton /> : reviews.length > 0 ? reviews.map((action, index) => (
+            <ActionDetailsModal key={action.user.hash_id} action={action}>
+            <ul className={`${styles.tableitem} ${styles.enter} ${action.review.is_published ? '' : styles.notActive}`} style={{ '--i': index }}>
               <HoverCard width={280} shadow="md" openDelay={350} position="left">
                 <HoverCard.Target>
                   <li className={styles.userInfoContainer}>
@@ -77,7 +61,7 @@ function Reviews() {
                     </div>
                   </li>
                 </HoverCard.Target>
-                <HoverCard.Dropdown bg="var(--top-card-background)" style={{ border: '1px solid var(--border-color)' }}>
+                <HoverCard.Dropdown bg="var(--top-card-background)" style={{ border: '1px solid var(--border-color)' }} onClick={(event) => event.stopPropagation()}>
                   <div className={styles.dropdownContainer}>
                     <div className={styles.dropdwonUserInfoContainer}>
                       <div className={styles.dropdwonUserInfoItem}>
@@ -107,7 +91,7 @@ function Reviews() {
 
 
               <li className={styles.createdAt}>{new Date(action.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).replace(/(\w{3}) /, '$1, ')}</li>
-              <li className={styles.tableActions}>
+              <li className={styles.tableActions} onClick={(event) => event.stopPropagation()}>
                 <Menu shadow="md" width={200} position="bottom-end" classNames={{ dropdown: styles.dropdown, item: styles.menuItem }}>
                   <Menu.Target><button className={styles.moreBtn} onClick={() => { }}>{ELLIPSIS_ICON}</button></Menu.Target>
                   <Menu.Dropdown>
@@ -118,11 +102,12 @@ function Reviews() {
                 </Menu>
               </li>
             </ul>
+            </ActionDetailsModal>
           )) : <div className={styles.tableEmptyStateContainer}>{EMPTY_STATE_ICON}<div className={styles.emptyStateText}><p className={styles.emptyStateMainText}>You're all caught up</p><p className={styles.emptyStateSubText}>No pending reviews</p></div></div>}
           </Table>
         </div>
         <div className={styles.mobileTable}>
-          <TableMobileVersion />
+          <TableMobile reviews={reviews} reviewsLoading={reviewsLoading} />
         </div>
       </div>
     </section>

@@ -28,7 +28,7 @@
     gap: 24px;
 }
 
-.primaryKpis > * {
+.primaryKpis>* {
     height: 300px;
 }
 
@@ -139,46 +139,7 @@
 
 
 
-.userIcon {
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--brand-color);
-    color: var(--brand-text-color);
-    border-radius: 50%;
 
-}
-
-
-.userIcon img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: inherit;
-}
-
-.userText {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-width: 0;
-}
-
-.userText span {
-    display: block;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-
-
-.userEmail {
-    font-size: smaller;
-    color: gray;
-
-}
 
 .skeletonContainer {
     height: 271px;
@@ -233,77 +194,7 @@
     min-height: 0;
 }
 
-.tableitem {
-    display: grid;
-    grid-template-columns: 2fr repeat(4, minmax(0, 1fr));
-    justify-content: center;
-    align-items: center;
-    border-radius: 9999px;
 
-}
-
-.tableitem:hover {
-    background-color: var(--hover-color);
-}
-
-
-.tableitem li {
-    display: flex;
-    justify-content: start;
-    align-items: center;
-    padding: 8px 16px;
-}
-
-
-.tableitem li:last-child {
-    justify-content: center;
-}
-
-
-.tableitem>li {
-    min-width: 0;
-
-}
-
-
-
-.userEmail {
-    display: block;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-
-.userInfoContainer {
-    font-weight: 600;
-    padding: 8px 16px;
-    border-radius: 8px;
-    display: flex;
-    gap: 16px;
-}
-
-
-.actionType {
-    font-weight: 600;
-    display: flex;
-    gap: 8px;
-    align-items: center;
-
-}
-
-.circle {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-}
-
-
-
-
-.createdAt {
-    font-weight: 600;
-    color: gray;
-}
 
 
 .tableActionsConatiner {
@@ -328,33 +219,7 @@
 
 
 
-.requestDetails {
-    font-weight: 600;
-    color: gray;
-}
 
-.starts {
-    display: flex;
-    gap: 8px;
-    justify-content: center;
-    align-items: center;
-    font-weight: 600;
-}
-
-
-.reviewDetails {
-
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    display: flex;
-    gap: 8px;
-}
-
-.starts {
-    color: #B58A36;
-
-}
 
 
 .tableSkelatonContainer {
@@ -412,102 +277,7 @@
 
 
 
-.enter {
-    animation: enterUp 450ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    animation-delay: calc(min(var(--i, 0), 10) * 45ms);
-}
 
-@keyframes enterUp {
-    from {
-        opacity: 0;
-        transform: translateY(14px);
-    }
-
-    to {
-        opacity: 1;
-        transform: none;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .enter {
-        animation: enterFade 200ms both;
-        animation-delay: 0ms;
-    }
-}
-
-@keyframes enterFade {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-
-
-.tableEmptyStateContainer {
-    display: flex;
-    flex: 1;
-    justify-content: center;
-    align-items: center;
-    min-height: 200px;
-    flex-direction: column;
-    text-align: center;
-    font-weight: 600;
-    gap: 16px;
-
-}
-
-
-.emptyStateMainText {
-    font-size: x-large;
-}
-
-.emptyStateSubText {
-    color: #a9a9a9;
-}
-
-
-
-.moreBtn {
-    padding: 8px;
-    border-radius: 50%;
-    color: var(--primary-text);
-}
-
-
-
-[data-theme="dark"] .moreBtn:hover {
-    background-color: #353535;
-    color: #f0f0f0;
-}
-
-[data-theme="light"] .moreBtn:hover {
-    background-color: #f0f0f0;
-    color: #222222;
-}
-
-
-.dropdown {
-    background-color: var(--background-color);
-    border: 1px solid var(--border-color);
-    color: var(--primary-text);
-}
-
-.menuItem {
-    --menu-item-color: var(--primary-text);
-}
-
-[data-theme="dark"] .menuItem:hover {
-    background-color: #353535;
-}
-
-[data-theme="light"] .menuItem:hover {
-    background-color: #f0f0f0;
-}
 
 
 .cardTitle {
@@ -518,60 +288,7 @@
 }
 
 
-.dropdwonUserInfoContainer {
 
-    color: var(--primary-text);
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-
-}
-
-
-
-.copyBtn {
-    color: var(--primary-text);
-    padding: 4px;
-    border-radius: 9999px;
-}
-
-.copyBtn:hover {
-    background-color: #525252;
-    color: var(--brand-color);
-}
-
-.dropdwonUserInfoItem {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.phone,
-.email {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-}
-
-.divider {
-    width: 100%;
-    height: 1px;
-    background-color: #525252;
-}
-
-.dropdownContainer {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    font-size: 14px;
-}
-
-
-.userItemontainer {
-    display: flex;
-    justify-content: space-between;
-}
 
 .mobileTable {
     display: none;
@@ -584,6 +301,11 @@
 .mobilePrimaryKpis {
     display: none;
 }
+
+
+
+
+
 
 @media (max-width: 768px) {
     .dashboard {
