@@ -201,7 +201,13 @@ function UsersGrowth() {
           </div>
         )}
       >
-        <div ref={growthChartRef} className={styles.userGrowthChart} role="img" aria-label="User growth line chart for November" />
+        <div
+          ref={growthChartRef}
+          className={styles.userGrowthChart}
+          data-carousel-no-drag="true"
+          role="img"
+          aria-label="User growth line chart for November"
+        />
 
         <ul className={styles.chartTimeStamps}>
           {timestamps.map((timeStamp, index) => <li key={index}>{timeStamp}</li>)}

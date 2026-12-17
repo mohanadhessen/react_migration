@@ -82,6 +82,11 @@
 }
 
 @media (max-width: 768px) {
+    .userGrowthChart {
+        touch-action: none;
+        overscroll-behavior: contain;
+    }
+
     .chartTimeStamps {
         display: none;
     }
