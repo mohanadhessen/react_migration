@@ -1,25 +1,11 @@
 .plans {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 70px;
 }
 
 
-.planHeader {
-    display: flex;
 
-    justify-content: end;
-    align-items: end;
-}
-
-
-.planBody {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 50px;
-    margin-top: 24px;
-}
 
 .billingPeriod {
     display: flex;
@@ -152,7 +138,7 @@
 .plansContainer {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    gap: 32px;
 }
 
 
@@ -444,14 +430,7 @@ width: fit-content;
 
     .plans {
         display: grid;
-    }
-
-    .plans> :first-child {
-        grid-row: 2;
-    }
-
-    .plans> :nth-child(2) {
-        grid-row: 1;
+        gap: 24px;
     }
 
     .planBody {
@@ -466,7 +445,4 @@ width: fit-content;
         transform: none;
     }
 
-    .addPlanBtn {
-        width: 100%;
-    }
 }

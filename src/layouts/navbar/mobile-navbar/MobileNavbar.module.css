@@ -4,23 +4,28 @@
     justify-content: space-around;
     background-color: var(--top-card-background);
     border: 1px solid var(--border-color);
-    padding: 12px 0 12px 0;
-    height: 72px;
     gap: 8px;
-    padding-bottom: max(0px, calc(34px - env(safe-area-inset-bottom)));
-    padding-top: max(0px, calc(34px - env(safe-area-inset-bottom)));
+    padding: 0 0 24px 0;
 }
 
-.link {
+.link,
+.mobileNavMoreBtn {
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
     color: var(--primary-text);
+    flex: 1;
+    min-width: 0;
+    height: 50px;
+    flex-direction: column;
+    gap: 4px;
+    /* background-color: aqua; */
+}
 
-    width: 100%;
-    height: 100%;
-
-
+.mobileNavLabel {
+    font-size: 11px;
+    line-height: 1;
+    white-space: nowrap;
 }
 
 .mobileNav svg {
@@ -29,17 +34,7 @@
     flex-shrink: 0;
 }
 
-.mobileNavMoreBtn {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: var(--primary-text);
-    width: 100%;
-    height: 100%;
-    border-radius: 999px;
 
-
-}
 
 .moreNavLinks {
     display: flex;

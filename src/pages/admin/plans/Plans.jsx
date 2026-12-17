@@ -1,5 +1,4 @@
 import styles from './Plans.module.css'
-import PrimaryBtn from '../../../components/primary-btn/PrimaryBtn'
 import { PLUS_ICON } from '../../../assets/icons/UsersIcons'
 import Toggle from '../../../components/toggle/Toggle';
 import { RollingNumber } from '@mantine/core';
@@ -186,11 +185,6 @@ function Plans() {
 
 
   return <section className={styles.plans}>
-    <div className={styles.planHeader}>
-      <PrimaryBtn className={styles.addPlanBtn}>
-        {PLUS_ICON} Add Plan
-      </PrimaryBtn>
-    </div>
     <div className={styles.billingPeriod}>
       <p className={styles.monthlyLabel} style={{ color: isOn ? "var(--secondary-text)" : "var(--brand-color)" }}>Monthly</p>
       <Toggle isOn={isOn} onChange={setIsOn} />
