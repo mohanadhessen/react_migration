@@ -67,24 +67,21 @@
     flex-direction: column;
     padding: 24px;
     display: flex;
-    width: 360px;
+    width: 100%;
+    max-width: 360px;
     background-color: var(--card-background);
     border: 1px solid var(--border-color);
     gap: 12px;
     position: relative;
     min-height: 583px;
 
-    /* NEW: animates the lift (translate), grow (scale) and tint (background).
-       Uses the separate `translate`/`scale` properties instead of `transform`,
-       so it doesn't override .featuredPlan's translateY(-20px) */
     transition:
         translate .45s cubic-bezier(.2, .8, .2, 1),
         scale .45s cubic-bezier(.2, .8, .2, 1),
         background-color .45s;
 }
 
-/* NEW: the "lift and tint" edit state. The tint is 8% of your accent color
-   mixed into the normal card background */
+
 .plan.editing {
     translate: 0 -6px;
     scale: 1.03;
@@ -137,8 +134,9 @@
 
 .plansContainer {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 360px));
+    justify-content: center;
+    gap: 24px;
 }
 
 
@@ -155,7 +153,7 @@
     align-items: center;
     gap: 8px;
     min-height: 24px;
-    /* NEW: same row height as .dragItem so nothing jumps during the crossfade */
+
 }
 
 
@@ -175,7 +173,7 @@ width: fit-content;
     display: flex;
     gap: 8px;
     min-height: 24px;
-    /* NEW: matches .feature (see above) */
+  
 }
 
 

@@ -2,24 +2,29 @@
     display: flex;
     align-items: center;
     justify-content: space-around;
-    background-color: var(--top-card-background);
+    background-color: color-mix(in srgb, var(--top-card-background) 85%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--border-color);
     gap: 8px;
-    padding: 0 0 24px 0;
+    padding: 4px 12px 4px 12px ;
+    border-radius: 999px;
+    margin-bottom: 10px;
 }
 
 .link,
 .mobileNavMoreBtn {
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     color: var(--primary-text);
     flex: 1;
     min-width: 0;
     height: 50px;
     flex-direction: column;
     gap: 4px;
-    /* background-color: aqua; */
+    
+
 }
 
 .mobileNavLabel {
