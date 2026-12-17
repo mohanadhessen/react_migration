@@ -146,6 +146,8 @@
     gap: 16px;
     font-weight: 600;
     font-size: small;
+    border-top: 1px var(--border-color) dashed;
+    padding-top: 12px;
 }
 
 .feature {

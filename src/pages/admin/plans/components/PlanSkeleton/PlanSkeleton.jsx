@@ -17,10 +17,10 @@ function PlanSkeleton({ middle }) {
     <div className={styles.planSkeletonBtn}>
       <Skeleton height={44} width="100%" borderRadius={999} baseColor="var(--skeleton-color)" highlightColor="var(--skeleton-highlight-color)" />
     </div>
-    <div className={styles.planSkeletonFeaturesText}>
-      <Skeleton height={18} width={200} borderRadius={999} baseColor="var(--skeleton-color)" highlightColor="var(--skeleton-highlight-color)" />
-    </div>
     <div className={styles.planSkeletonFeatures}>
+      <div className={styles.planSkeletonFeaturesText}>
+        <Skeleton height={18} width={200} borderRadius={999} baseColor="var(--skeleton-color)" highlightColor="var(--skeleton-highlight-color)" />
+      </div>
       {Array.from({ length: FEATURE_SKELETON_COUNT }, (_, index) => (
         <div className={styles.planSkeletonFeature} key={index}>
           <Skeleton inline containerClassName={styles.planSkeletonItem} height={17} width={17} circle baseColor="var(--skeleton-color)" highlightColor="var(--skeleton-highlight-color)" />

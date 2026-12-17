@@ -187,7 +187,13 @@ function RevenueCard() {
         </button>
       ))}
     </div>}>
-      <div ref={chartRef} className={styles.chart} role="img" aria-label="Revenue line chart for November" />
+      <div
+        ref={chartRef}
+        className={styles.chart}
+        data-carousel-no-drag="true"
+        role="img"
+        aria-label="Revenue line chart for November"
+      />
 
       <ul className={styles.chartTimeStamps}>
         {timestamps.map((timeStamp) => <li key={timeStamp}>{timeStamp}</li>)}
