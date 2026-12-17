@@ -6,10 +6,11 @@
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--border-color);
-    gap: 8px;
-    padding: 4px 12px 4px 12px ;
+    width: fit-content;
+    margin: auto;
+    margin-bottom: 20px;
     border-radius: 999px;
-    margin-bottom: 10px;
+    padding: 8px 12px;;
 }
 
 .link,
@@ -18,14 +19,16 @@
     align-items: center;
     justify-content: center;
     color: var(--primary-text);
-    flex: 1;
-    min-width: 0;
+
+
     height: 50px;
+    width: 70px;
     flex-direction: column;
     gap: 4px;
-    
 
 }
+
+
 
 .mobileNavLabel {
     font-size: 11px;
