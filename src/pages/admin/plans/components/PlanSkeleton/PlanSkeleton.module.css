@@ -1,0 +1,57 @@
+.PlanSkeletonContainer {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 360px;
+    box-sizing: border-box;
+    height: 588px;
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    gap: 12px;
+    border-radius: 16px;
+    padding: 24px;
+
+}
+
+.middle {
+    transform: translateY(-20px);
+}
+@media (max-width: 768px) {
+    .middle {
+        transform: none;
+    }
+}
+
+.planSkeletonText {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.planSkeletonFeatures {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.planSkeletonFeature {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.planSkeletonItem {
+    display: inline-flex;
+    align-items: center;
+    height: 17px;
+    line-height: 1;
+}
+
+.planSkeletonFeatureText {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-width: 0;
+    height: 17px;
+    line-height: 1;
+}

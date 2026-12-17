@@ -1,12 +1,12 @@
 ﻿.navbar {
-    width: 250px;
+    width: 200px;
     flex-shrink: 0;
 }
 
 .desktopNavContainer {
     display: flex;
     flex-direction: column;
-    width: 250px;
+    width: 200px;
     height: 100vh;
     border-right: 1px solid var(--border-color);
     padding: 0 16px 16px 16px;
@@ -87,10 +87,6 @@
     padding: 8px 16px;
     border-radius: 6px;
     color: gray;
-}
-
-.collapsNavBtn {
-    color: var(--primary-text);
 }
 
 @media (max-width: 768px) {

@@ -1,22 +1,31 @@
 
 
-.noticicationHeader {
+.toggle {
+  width: 100%;
+  min-width: 0;
+}
+
+.notificationContainer {
+  width: 100%;
+}
+
+.notificationHeader {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
 }
 
-.noticicationHeaderText {
+.notificationHeaderText {
   flex: 1;
   min-width: 0;
 }
 
-.noticicationHeaderText p {
+.notificationHeaderText p {
   margin: 0;
 }
 
-.langaugeTextMain {
+.languageTextMain {
   color: var(--primary-text);
   
 }

@@ -1,7 +1,7 @@
 import * as NavbarIcons from '../../assets/icons/NavbarIcons.jsx'
 import styles from './Navbar.module.css'
 import { NavLink } from 'react-router'
-import MobileNavBar from './mobileNavbar/mobileNavBar.jsx'
+import MobileNavbar from './mobile-navbar/MobileNavbar.jsx'
 
 
 
@@ -18,8 +18,6 @@ function Navbar() {
                         </NavLink>
                         <h2><span>Badia</span></h2>
                     </div>
-                    <button className={styles.collapsNavBtn}>{NavbarIcons.SIDE_PANEL_OPEN_ICON}</button>
-
                 </div>
                 <div className={styles.linksContainer}>
                     <NavLink to="/admin" end className={({ isActive }) => isActive ? `${styles.link} ${styles.active}` : styles.link}>{({ isActive }) => <>{isActive ? NavbarIcons.SOLID_HOME_ICON : NavbarIcons.HOME_ICON}<span>Dashboard</span></>}</NavLink>
@@ -34,7 +32,7 @@ function Navbar() {
                 </div>
             </div>
             <div className={styles.mobileNavContainer}>
-                <MobileNavBar />
+                <MobileNavbar />
             </div>
         </nav>
     )

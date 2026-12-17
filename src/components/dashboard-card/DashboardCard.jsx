@@ -1,5 +1,5 @@
-﻿import styles from './DashboardCard.module.css'
-import { ARROW_UP, ARROW_DOWN } from '../../assets/icons/genral/GeneralIcons.jsx'
+import styles from './DashboardCard.module.css'
+import { ARROW_UP, ARROW_DOWN } from '../../assets/icons/general/GeneralIcons.jsx'
 
 
 function DashboardCard({ title, children, actions, timeRange, value, previous }) {
@@ -10,7 +10,7 @@ function DashboardCard({ title, children, actions, timeRange, value, previous })
     <div className={styles.dashboardCardContainer}>
       <div className={styles.cardHeader}>
         <div className={styles.cardTitleContainer}>{title}</div>
-        {actions && actions}
+        {actions}
       </div>
 
       <div className={styles.dashboardCardBody}>

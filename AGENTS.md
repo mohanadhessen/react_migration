@@ -2,11 +2,11 @@
 
 ## Project Overview
 
-This repository is a React 19 single-page application built with Vite. `src/main.jsx` mounts the app with React Strict Mode, React Router, and Mantine's provider. `src/App.jsx` declares the top-level `/admin/*` route and the catch-all not-found page. The admin route tree and shared navigation shell are in `src/routes/admin-router/AdminRouter.jsx`.
+This repository is a React 19 single-page application built with Vite. `src/main.jsx` mounts the app with React Strict Mode, React Router, and Mantine's provider. `src/App.jsx` declares the root `/` home page, the `/admin/*` route, and the catch-all not-found page. The admin route tree and shared navigation shell are in `src/routes/admin-router/AdminRouter.jsx`.
 
 ## Project Structure
 
-Keep page-level views in `src/pages/`, shared UI in `src/components/`, app shells/navigation in `src/layouts/`, reusable data and behavior in `src/hooks/`, route definitions in `src/routes/`, and shared icons/assets in `src/assets/`. Page-specific components should live under their page's `components/` folder; colocate CSS modules with their component. Global styles are `src/index.css` and `src/App.css`.
+Keep page-level views in `src/pages/` (admin pages under `src/pages/admin/`), shared UI in `src/components/`, app shells/navigation in `src/layouts/`, reusable data and behavior in `src/hooks/`, route definitions in `src/routes/`, and shared icons/assets in `src/assets/`. Page-specific components should live under their page's `components/` folder; colocate CSS modules with their component. Global styles are `src/index.css` and `src/App.css`.
 
 Current source tree (not every CSS module is listed):
 
@@ -21,21 +21,15 @@ src/
 │   ├── navbar/              # desktop and mobile navigation
 │   └── top-nav/
 ├── pages/
-│   ├── Dashboard/           # dashboard and its charts/table variants
+│   ├── admin/               # Dashboard, Finance, Plans, Requests, Reviews, Settings, Users
 │   ├── account/
-│   ├── finance/
-│   ├── home/
-│   ├── not-found-page/
-│   ├── plans/
-│   ├── requests/            # includes mobile table and skeleton components
-│   ├── reviews/             # includes mobile table and skeleton components
-│   ├── settings/
-│   └── users/               # includes growth/distribution charts and tables
+│   ├── home/                # root home page
+│   └── not-found-page/
 └── routes/
     └── admin-router/        # admin route tree and layout styles
 ```
 
-When adding a page, create its view and colocated styles in a descriptive `src/pages/<page>/` directory, put page-only pieces beneath its `components/` directory, and register the route in the admin router. Promote a component to `src/components/` only when it is shared across pages. Keep this overview synchronized as folders and routes evolve.
+When adding an admin page, create its view and colocated styles in a descriptive `src/pages/admin/<page>/` directory, put page-only pieces beneath its `components/` directory, and register the route in the admin router. Place the standalone Account and Home pages directly under `src/pages/`; keep `not-found-page` there as well. Promote a component to `src/components/` only when it is shared across pages. Keep this overview synchronized as folders and routes evolve.
 
 Static files belong in `public/`; imported assets belong beside the code that uses them or in `src/assets/` when shared.
 

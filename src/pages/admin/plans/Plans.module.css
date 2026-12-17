@@ -1,0 +1,472 @@
+.plans {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+
+.planHeader {
+    display: flex;
+
+    justify-content: end;
+    align-items: end;
+}
+
+
+.planBody {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+    margin-top: 24px;
+}
+
+.billingPeriod {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-self: center;
+    align-self: center;
+}
+
+
+.monthlyLabel {
+    color: var(--brand-color);
+    font-weight: 600;
+}
+
+.annuallyLabel {
+    color: var(--secondary-text);
+    font-weight: 600;
+    display: flex;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    white-space: nowrap;
+    align-items: center;
+    gap: 4px;
+}
+
+
+.savingsBadge {
+    display: flex;
+    color: var(--brand-color);
+    font-weight: 600;
+    font-size: small;
+    align-self: flex-start;
+    gap: 4px;
+    flex: 0 0 auto;
+    align-items: center;
+    white-space: nowrap;
+}
+
+
+.savingsArrow {
+    display: block;
+    flex: 0 0 auto;
+    width: 3em;
+    height: 1em;
+}
+
+.savingsBadge > span {
+    transform: translateY(-4px);
+    display: inline-block;
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+
+
+.plan {
+    border-radius: 16px;
+    flex-direction: column;
+    padding: 24px;
+    display: flex;
+    width: 360px;
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    gap: 12px;
+    position: relative;
+    min-height: 583px;
+
+    /* NEW: animates the lift (translate), grow (scale) and tint (background).
+       Uses the separate `translate`/`scale` properties instead of `transform`,
+       so it doesn't override .featuredPlan's translateY(-20px) */
+    transition:
+        translate .45s cubic-bezier(.2, .8, .2, 1),
+        scale .45s cubic-bezier(.2, .8, .2, 1),
+        background-color .45s;
+}
+
+/* NEW: the "lift and tint" edit state. The tint is 8% of your accent color
+   mixed into the normal card background */
+.plan.editing {
+    translate: 0 -6px;
+    scale: 1.03;
+    background-color: color-mix(in srgb, var(--accent-color) 8%, var(--card-background));
+}
+
+.featuredPlan {
+    border: 2px solid var(--accent-color);
+    transform: translateY(-20px);
+}
+
+.mostPopular {
+    border-radius: 9999px;
+    padding: 4px 12px;
+    position: absolute;
+    background: var(--brand-color);
+    color: var(--primary-text);
+    font-size: smaller;
+    top: -1.5px;
+    transform: translateY(-50%);
+    left: 67%;
+    font-weight: 600;
+}
+
+.namePriceContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.planName {
+    font-weight: 600;
+    font-size: large;
+    width: fit-content;
+}
+
+
+
+
+.planBtn {
+    background-color: #363636;
+    color: var(--primary-text);
+    font-weight: 600;
+    font-size: large;
+    padding: 8px 16px;
+    border-radius: 9999px;
+    height: 44px;
+}
+
+
+.plansContainer {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+
+.featuresContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-weight: 600;
+    font-size: small;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 24px;
+    /* NEW: same row height as .dragItem so nothing jumps during the crossfade */
+}
+
+
+.planDescription {
+    color: var(--secondary-text);
+width: fit-content;
+}
+
+.planPriceContainer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+.dragItem {
+    display: flex;
+    gap: 8px;
+    min-height: 24px;
+    /* NEW: matches .feature (see above) */
+}
+
+
+.handle svg {
+    display: flex;
+    align-items: start;
+    justify-content: flex-start;
+}
+
+.cancelBtn {
+    margin-left: auto;
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    align-self: center;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.dragItemContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.addingFeature {
+    padding-top: 8px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+
+}
+
+.addFeatureContainer svg {
+    opacity: 0.2;
+}
+
+
+
+.addFeatureContainer {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+
+}
+
+
+.addingFeatureInput {
+    background-color: transparent;
+    border: none;
+    width: 100%;
+}
+
+.addingFeatureBtn {
+    color: var(--brand-color);
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    align-self: center;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cancelBtn {
+    color: var(--secondary-text);
+
+}
+
+.cancelBtn:hover {
+    color: #9B1C1C;
+}
+
+.planActionBtns {
+    width: 100%;
+    position: relative;
+    height: 43px;
+}
+
+/* CHANGED: added a fade transition. visibility waits .25s so the button
+   stays visible while it fades out, then becomes unfocusable */
+.saveBtn {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    width: 100%;
+    position: absolute;
+    transition: opacity .25s, visibility 0s linear .25s;
+}
+
+/* CHANGED: added a transition (shows instantly, fades in) */
+.editBtn {
+    width: 100%;
+    position: absolute;
+    transition: opacity .25s, visibility 0s;
+}
+
+/* CHANGED: added a transition so Save fades in and becomes visible immediately */
+.editing .saveBtn {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity .25s, visibility 0s;
+}
+
+/* CHANGED: added a transition so Edit fades out, then gets hidden after .25s */
+.editing .editBtn {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .25s, visibility 0s linear .25s;
+}
+
+
+/* NEW: the view list and edit list sit on top of each other in one grid cell,
+   so both stay mounted and just crossfade */
+.listStack {
+    display: grid;
+}
+
+.viewList,
+.editList {
+    grid-area: 1 / 1;
+}
+
+.viewList {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: opacity .25s, visibility 0s;
+}
+
+/* NEW: edit list is hidden by default (opacity + visibility instead of
+   display: none, so it can animate and isn't tab-focusable while hidden) */
+.editList {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .25s, visibility 0s linear .25s;
+}
+
+/* NEW: in edit mode the view list fades out... */
+.editing .viewList {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .25s, visibility 0s linear .25s;
+}
+
+/* NEW: ...and the edit list fades in */
+.editing .editList {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity .25s, visibility 0s;
+}
+
+
+/* NEW: collapsible wrapper for the "Add a feature" row.
+   grid-template-rows 0fr -> 1fr animates to the row's real height */
+.addWrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    margin-top: -16px;
+    /* cancels the 16px flex gap while collapsed */
+    transition:
+        grid-template-rows .35s,
+        opacity .35s,
+        margin-top .35s,
+        visibility 0s linear .35s;
+}
+
+/* NEW: min-height 0 + overflow hidden lets the row shrink to 0 */
+.addWrapInner {
+    overflow: hidden;
+    min-height: 0;
+}
+
+/* NEW: expanded state in edit mode */
+.editing .addWrap {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    margin-top: 0;
+    transition:
+        grid-template-rows .35s,
+        opacity .35s,
+        margin-top .35s,
+        visibility 0s;
+}
+
+/* NEW: the spring bounce on the add row (overshoot curve) */
+.editing .addingFeature {
+    animation: addin .6s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+
+@keyframes addin {
+    from {
+        transform: translateY(-14px) scaleY(.4);
+        opacity: 0;
+    }
+
+    to {
+        transform: none;
+        opacity: 1;
+    }
+}
+
+/* NEW: respect users who turned off animations in their OS */
+@media (prefers-reduced-motion: reduce) {
+
+    .plan,
+    .viewList,
+    .editList,
+    .addWrap,
+    .saveBtn,
+    .editBtn {
+        transition: none;
+    }
+
+    .editing .addingFeature {
+        animation: none;
+    }
+}
+
+
+.planSkeleton {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 360px));
+    justify-content: center;
+    gap: 24px;
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .planSkeleton {
+        grid-template-columns: minmax(0, 360px);
+        justify-content: center;
+    }
+
+    .plansContainer {
+        grid-template-columns: minmax(0, 360px);
+        justify-content: center;
+        width: 100%;
+
+    }
+
+    .plans {
+        display: grid;
+    }
+
+    .plans> :first-child {
+        grid-row: 2;
+    }
+
+    .plans> :nth-child(2) {
+        grid-row: 1;
+    }
+
+    .planBody {
+        margin-top: 0;
+    }
+
+    .plan {
+        width: 100%;
+    }
+
+    .featuredPlan {
+        transform: none;
+    }
+
+    .addPlanBtn {
+        width: 100%;
+    }
+}

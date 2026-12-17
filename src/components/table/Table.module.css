@@ -10,7 +10,7 @@
     gap: 12px;
 }
 
-.TableHeader {
+.tableHeader {
     display: flex;
     justify-content: space-between;
 }
@@ -109,7 +109,7 @@
 
 }
 
-.tableLabe {
+.tableLabelList {
     border-bottom: 1px solid var(--border-color);
     font-weight: 600;
     color: gray;
