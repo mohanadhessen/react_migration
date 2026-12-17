@@ -2,7 +2,7 @@
     display: flex;
     align-items: center;
     justify-content: space-around;
-    background-color: color-mix(in srgb, var(--top-card-background) 85%, transparent);
+    background-color: color-mix(in srgb, var(--top-card-background) 70%, transparent);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--border-color);
@@ -10,7 +10,8 @@
     margin: auto;
     margin-bottom: 20px;
     border-radius: 999px;
-    padding: 8px 12px;;
+    width: calc(100% - 34px);
+    padding: 6px 0;
 }
 
 .link,
@@ -19,15 +20,13 @@
     align-items: center;
     justify-content: center;
     color: var(--primary-text);
-
-
     height: 50px;
-    width: 70px;
+    flex: 1;
     flex-direction: column;
     gap: 4px;
+    border-radius: 999px;
 
 }
-
 
 
 .mobileNavLabel {
