@@ -72,21 +72,57 @@ function Sortable({ id, index }) {
 
 
 
-function Plan({ value, planName, features, isMostPopular, index, previousName }) {
+function Plan({ monthlyPrice, yearlyPrice, isAnnually, planName, features, isMostPopular, index, previousName }) {
   const [isEditing, setIsEditing] = useState(false)
   const [editedFeatures, setFeatures] = useState(features)
+  const [draftPlanName, setDraftPlanName] = useState(planName)
+  const [draftPrices, setDraftPrices] = useState({
+    monthly: monthlyPrice,
+    yearly: yearlyPrice,
+  })
+  const currentPrice = isAnnually ? draftPrices.yearly : draftPrices.monthly
 
   return (
     // UNCHANGED: the `editing` class on this div drives every animation in the CSS
-    <div className={`${styles.plan} ${isMostPopular ? styles.featuredPlan : ""} ${isEditing ? styles.editing : ''}`} >
-      {isMostPopular ? <div className={styles.mostPopular}>Most Popular</div> : ""}
+    <div className={`${styles.plan} ${isEditing ? styles.editing : ''}`} >
       <div className={styles.namePriceContainer}>
-
-        <p className={styles.planName}>
-          {planName}
-        </p>
-        <div className={styles.planPriceContainer}>
-          <RollingNumber value={value} prefix="KWD " fixedDecimalScale thousandSeparator fz="32px" fw={700} />
+        <div className={styles.planHeaderRow}>
+          <div className={styles.planNameStack}>
+            <p className={styles.planName}>
+              {draftPlanName}
+            </p>
+            <div className={styles.editPlanName}>
+              <input
+                type="text"
+                size={Math.max(draftPlanName.length, 1) + 3}
+                value={draftPlanName}
+                onChange={(e) => setDraftPlanName(e.target.value)}
+              />
+            </div>
+          </div>
+          {isMostPopular && <span className={styles.mostPopular}>Most popular</span>}
+        </div>
+        <div className={styles.planPriceStack}>
+          <div className={styles.planPriceContainer}>
+            <RollingNumber value={Number(currentPrice) || 0} prefix="KWD " fixedDecimalScale thousandSeparator fz="32px" fw={700} />
+          </div>
+          <div className={styles.editPlanPrice}>
+            <span>KWD</span>
+            <input
+              type="text"
+              inputMode="decimal"
+              size={Math.max(String(currentPrice ?? '').length, 1) + 3}
+              value={currentPrice}
+              onChange={(e) => {
+                const nextPrice = e.target.value
+                if (!/^\d*\.?\d*$/.test(nextPrice)) return
+                setDraftPrices((prev) => ({
+                  ...prev,
+                  [isAnnually ? 'yearly' : 'monthly']: nextPrice,
+                }))
+              }}
+            />
+          </div>
         </div>
       </div>
       {/* UNCHANGED markup: the button crossfade comes from the CSS changes */}
@@ -103,12 +139,10 @@ function Plan({ value, planName, features, isMostPopular, index, previousName })
           </p>
         )}
 
-        {/* NEW: wrapper that stacks the view list and edit list in one grid cell */}
+
         <div className={styles.listStack}>
 
-          {/* CHANGED: view list is wrapped in .viewList and now stays mounted.
-              It reads from `editedFeatures` (was `features`) so it shows the new
-              order after dragging. Key is feature.en (was array index) */}
+
           <div className={styles.viewList}>
             {editedFeatures.map((feature) =>
               feature.enabled && (
@@ -119,8 +153,6 @@ function Plan({ value, planName, features, isMostPopular, index, previousName })
             )}
           </div>
 
-          {/* CHANGED: drag list is wrapped in .editList and now stays mounted
-              (hidden with opacity/visibility in the CSS, not unmounted) */}
           <div className={styles.editList}>
             <DragDropProvider
               modifiers={[RestrictToVerticalAxis]}
@@ -129,8 +161,7 @@ function Plan({ value, planName, features, isMostPopular, index, previousName })
               }}
             >
               <ul className={styles.dragItemContainer}>
-                {/* CHANGED: renamed the map's `index` to `i` so it no longer
-                    shadows the Plan's `index` prop */}
+
                 {editedFeatures.map((feature, i) => (
                   <Sortable key={feature.en} id={feature.en} index={i} />
                 ))}
@@ -139,8 +170,7 @@ function Plan({ value, planName, features, isMostPopular, index, previousName })
           </div>
         </div>
 
-        {/* CHANGED: the add row is wrapped in .addWrap > .addWrapInner so it can
-            collapse to 0 height when not editing and spring open when editing */}
+
         <div className={styles.addWrap}>
           <div className={styles.addWrapInner}>
             <div className={styles.addingFeature}>
@@ -199,7 +229,19 @@ function Plans() {
         </div>
       ) : (
         <div className={styles.plansContainer}>
-          {plans.map((plan, index) => <Plan key={plan.id} value={isOn ? plan.yearly_price : plan.monthly_price} planName={plan.name} features={plan.features} isMostPopular={plan.isMostPopular} index={index} previousName={index > 0 ? plans[index - 1].name : null} />)}
+          {plans.map((plan, index) => (
+            <Plan
+              key={plan.id}
+              monthlyPrice={plan.monthly_price}
+              yearlyPrice={plan.yearly_price}
+              isAnnually={isOn}
+              planName={plan.name}
+              features={plan.features}
+              isMostPopular={plan.isMostPopular}
+              index={index}
+              previousName={index > 0 ? plans[index - 1].name : null}
+            />
+          ))}
         </div>
       )}
     </div>

@@ -9,15 +9,16 @@ import App from './App.jsx'
 
 const savedTheme = localStorage.getItem('theme') || 'system'
 const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-document.documentElement.dataset.theme = savedTheme === 'system'
+const resolvedTheme = savedTheme === 'system'
   ? (prefersDark ? 'dark' : 'light')
   : savedTheme
+document.documentElement.dataset.theme = resolvedTheme
 
 
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <MantineProvider>
+    <MantineProvider forceColorScheme={resolvedTheme}>
       <BrowserRouter>
         <App />
       </BrowserRouter>

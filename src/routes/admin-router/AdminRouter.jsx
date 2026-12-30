@@ -1,5 +1,5 @@
 ﻿import { Route, Routes, Outlet } from 'react-router'
-import Navbar from '../../layouts/navbar/Navbar'
+import SideNav from '../../layouts/side-nav/SideNav'
 import Dashboard from '../../pages/admin/Dashboard/Dashboard'
 import Users from '../../pages/admin/users/Users'
 import Requests from '../../pages/admin/requests/Requests'
@@ -14,7 +14,7 @@ import TopNav from '../../layouts/top-nav/TopNav'
 function AdminLayout() {
   return (
     <div className={styles.adminLayoutContainer}>
-      <Navbar />
+      <SideNav />
       <main className={styles.mainContainer}>
         <TopNav />
         <Outlet />

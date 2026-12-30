@@ -1,0 +1,99 @@
+.feasibilityStudy {
+
+  padding: 0 48px 0 48px;
+
+}
+
+.feasibilityStudyHeader {
+  margin-bottom: 6px;
+}
+
+.feasibilityStudyHeader,
+.subText {
+  margin-inline: auto;
+  width: fit-content;
+}
+
+
+
+.subText {
+  color: var(--secondary-text);
+  margin-bottom: 80px;
+}
+
+.applicationContainer {
+
+  display: flex;
+  justify-content: space-between;
+  justify-self: center;
+  align-self: center;
+}
+
+
+
+.feasibilityStudyDescirtions p {
+  margin-bottom: 16px;
+  font-size: 20px;
+}
+
+.applicationInputFilds {
+  background-color: var(--card-background);
+  padding: 32px;
+  border-radius: 10px;
+  width: 600px;
+}
+
+.applicationInputFildsHeader {
+  font-size: 24px;
+  margin-bottom: 24px;
+  font-weight: 700;
+}
+
+.formFields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.feasibilityStudyQuestionsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 560px;
+}
+
+.questionContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.questionTitle {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.questionProblem {
+  font-size: 16px;
+  color: var(--secondary-text);
+  line-height: 1.5;
+}
+
+.questionSolution {
+  font-size: 16px;
+  color: var(--brand-color);
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.submitBtn {
+  padding: 14px 28px;
+  font-size: 16px;
+  background-color: var(--brand-color);
+  color: var(--brand-text-color);
+  border-radius: 999px;
+  font-weight: 700;
+  width: 100%;
+  cursor: pointer;
+  margin-top: 8px;
+}

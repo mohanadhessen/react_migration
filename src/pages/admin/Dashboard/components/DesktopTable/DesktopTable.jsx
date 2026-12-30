@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Menu, HoverCard, CopyButton, Modal } from '@mantine/core'
+import { Menu, HoverCard, Modal, CopyButton, Tooltip, Text } from '@mantine/core'
 import { useDisclosure } from '@mantine/hooks'
 import 'react-loading-skeleton/dist/skeleton.css'
 import { STAR_ICON, EMPTY_STATE_ICON } from '../../../../../assets/icons/DashboardIcons.jsx'
@@ -10,6 +10,33 @@ import TableSkeleton from '../../../../../components/table-skeleton/TableSkeleto
 import styles from './DesktopTable.module.css'
 import { Carousel } from '@mantine/carousel';
 import useSingleClick from '../../../../../hooks/useSingleClick'
+
+
+const EMAIL_ICON = <svg xmlns="http://www.w3.org/2000/svg" height="1.2em" viewBox="0 0 24 24">
+  <path d="M0 0h24v24H0z" fill="none" />
+  <g fill="none">
+    <path fill="currentColor" d="M2.09 8.78c0-1.96 0-2.94.6-3.2s1.32.4 2.76 1.74l5.2 4.8c.64.6.96.9 1.35.9s.71-.3 1.36-.9l5.2-4.8c1.43-1.34 2.15-2 2.75-1.74s.6 1.24.6 3.2V12c0 3.77 0 5.66-1.17 6.83S17.68 20 13.91 20H10.1c-3.77 0-5.66 0-6.83-1.17S2.09 15.77 2.09 12z" opacity=".2" />
+    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 20h4.5c3.77 0 5.65 0 6.83-1.17s1.17-3.06 1.17-6.83s0-5.66-1.17-6.83C19.9 4 18.02 4 14.25 4h-4.5C5.98 4 4.1 4 2.92 5.17S1.75 8.23 1.75 12s0 5.66 1.17 6.83C4.1 20 5.98 20 9.75 20" />
+    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m3.27 5.12l4.47 4.5c2 2.01 3 3.02 4.25 3.02s2.25-1 4.26-3.02l4.48-4.5" />
+  </g>
+</svg>
+
+
+const PHONE_ICON = <svg xmlns="http://www.w3.org/2000/svg" height="1.2em" viewBox="0 0 24 24">
+  <path d="M0 0h24v24H0z" fill="none" />
+  <g fill="none">
+    <path fill="currentColor" d="M10.77 14.3L9.7 13.21c-.78-.78-1.17-1.16-1.32-1.64a2 2 0 0 1-.08-.67c.02-.5.3-.98.86-1.92c.43-.73.65-1.1.7-1.5a2 2 0 0 0 0-.54a4 4 0 0 0-.69-1.49L7.8 3.08c-.47-.8-.7-1.2-1.1-1.31s-.8.12-1.61.58l-1.14.64c-.46.26-.69.4-.93.68c-.24.3-.3.48-.4.83c-.63 1.97-1.22 6.7 4.47 12.4c5.69 5.68 10.42 5.11 12.4 4.49c.36-.12.54-.17.83-.41c.3-.24.43-.48.7-.94l.63-1.14c.46-.8.69-1.21.58-1.61s-.51-.63-1.32-1.1l-2.4-1.4c-.72-.41-1.08-.62-1.47-.68a2 2 0 0 0-.57 0c-.4.06-.75.28-1.47.7c-.93.57-1.4.85-1.9.87a2 2 0 0 1-.7-.08c-.47-.15-.85-.54-1.62-1.3" opacity=".2" />
+    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m10.02 13.46l.43.43c.54.54.8.8 1.1.99a3 3 0 0 0 2.5.3c.33-.1.66-.3 1.32-.68c.33-.2.5-.3.67-.37a2 2 0 0 1 1.37 0c.18.05.35.15.69.35l1.53.9c1.16.67 1.75 1 2.01 1.53a2 2 0 0 1 .22.8c.04.59-.3 1.17-.95 2.35c-.18.31-.27.47-.46.66a2 2 0 0 1-.86.51c-1.88.64-6.7 1.38-12.5-4.43S2.03 6.18 2.67 4.3c.08-.22.11-.32.26-.54c.05-.08.19-.24.25-.31c.2-.19.35-.27.66-.45C5 2.34 5.6 2 6.18 2.04a2 2 0 0 1 .81.22c.52.27.86.85 1.53 2.01L9.4 5.8c.2.34.3.52.37.7a2 2 0 0 1 0 1.34c-.07.17-.17.35-.38.7c-.4.66-.6 1-.7 1.33a3 3 0 0 0 .32 2.47c.18.3.46.57 1 1.13" />
+  </g>
+</svg>
+
+
+const CHECK_ICON = <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 16 16">
+  <path d="M0 0h16v16H0z" fill="none" />
+  <path fill="currentColor" d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093l3.473-4.425z" />
+</svg>
+
+
 
 const PDF_ICON = <svg xmlns="http://www.w3.org/2000/svg" height="2em" viewBox="0 0 75.32 92.604">
   <path d="M0 0h75.32v92.604H0z" fill="none" />
@@ -25,36 +52,6 @@ const DOWNLOAD_ICON = <svg xmlns="http://www.w3.org/2000/svg" width="1em" height
   <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m3.25 13.25h9m-8.5-6.5 4 3.5 4-3.5m-4-5v8.5" />
 </svg>
 
-
-const COPY_ICON = (
-  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
-    <path d="M0 0h24v24H0z" fill="none" />
-    <path fill="currentColor" d="M20 2H10c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m0 12H10V4h10z" />
-    <path fill="currentColor" d="M14 20H4V10h2V8H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2v-2h-2z" />
-  </svg>
-)
-
-const COPY_CHECK_ICON = (
-  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
-    <path d="M0 0h24v24H0z" fill="none" />
-    <path fill="currentColor" d="M8.5 18A2.5 2.5 0 0 1 6 15.5V8H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2v-2z" />
-    <path fill="currentColor" d="M20 2H10c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m-1.29 5.71L14 12.42l-2.71-2.71l-1-1L11.7 7.3l1 1l1.29 1.29l3.29-3.29l1-1l1.41 1.41l-1 1Z" />
-  </svg>
-)
-
-const EMAIL_ICON = (
-  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32">
-    <path d="M0 0h32v32H0z" fill="none" />
-    <path fill="currentColor" d="M28 6H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h24a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2m-2.2 2L16 14.78L6.2 8ZM4 24V8.91l11.43 7.91a1 1 0 0 0 1.14 0L28 8.91V24Z" />
-  </svg>
-)
-
-const PHONE_ICON = (
-  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
-    <path d="M0 0h24v24H0z" fill="none" />
-    <path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10.554 6.24L7.171 2.335c-.39-.45-1.105-.448-1.558.006L2.831 5.128c-.828.829-1.065 2.06-.586 3.047a29.2 29.2 0 0 0 13.561 13.58c.986.479 2.216.242 3.044-.587l2.808-2.813c.455-.455.456-1.174.002-1.564l-3.92-3.365c-.41-.352-1.047-.306-1.458.106l-1.364 1.366a.46.46 0 0 1-.553.088a14.56 14.56 0 0 1-5.36-5.367a.46.46 0 0 1 .088-.554l1.36-1.361c.412-.414.457-1.054.101-1.465" />
-  </svg>
-)
 
 function FilesCarousel({ files }) {
   const [embla, setEmbla] = useState(null)
@@ -86,7 +83,7 @@ function FilesCarousel({ files }) {
           <div className={styles.file}>
             {PDF_ICON}
             <div className={styles.fileText}>
-              <p>{file.filename}</p>
+              <Text truncate="end">{file.filename}</Text>
               <p className={styles.fileSize}>{(file.size / (1024 * 1024)).toFixed(2)} MB</p>
             </div>
             <button type="button" className={styles.downloadBtn} aria-label={`Download ${file.filename}`}>{DOWNLOAD_ICON}</button>
@@ -157,56 +154,65 @@ function DesktopTable() {
                 style={{ '--i': index, cursor: 'pointer' }}
                 onClick={open}
               >
-                <HoverCard width={280} shadow="md" openDelay={350} position="left">
-                  <HoverCard.Target>
-                    <li className={styles.userInfoContainer}>
+                <HoverCard width={350} shadow="md" openDelay={250} position="top" offset={35} radius={999}>
+
+                  <li className={styles.userInfoContainer}>
+                    <HoverCard.Target>
                       <div className={styles.userIcon}>
                         {action.user.avatar_url ? <img src={action.user.avatar_url} alt={action.user.company_name} /> : action.user.company_name.charAt(0)}
                       </div>
+                    </HoverCard.Target>
+                    <div className={styles.userText} >
+                      <Text fw={700} component="span" truncate="end" className={styles.companyName}>{action.user.company_name}</Text>
+                      <Text component="span" truncate="end" className={styles.userEmail}>{action.user.email}</Text>
+                    </div>
+                  </li>
 
-                      <div className={styles.userText}>
-                        <span className={styles.companyName}>{action.user.company_name}</span>
-                        <span className={styles.userEmail}>{action.user.email}</span>
-                      </div>
-                    </li>
-                  </HoverCard.Target>
-                  <HoverCard.Dropdown
-                    bg="var(--top-card-background)"
-                    style={{ border: '1px solid var(--border-color)' }}
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <div className={styles.dropdownContainer}>
-                      <div className={styles.dropdownUserInfoContainer}>
-                        <div className={styles.dropdownUserInfoItem}>
-                          <p className={styles.email}>{EMAIL_ICON}{action.user.email}</p>
-                          <CopyButton value={action.user.email}>
-                            {({ copied, copy }) => (
-                              <button type="button" onClick={copy} className={styles.copyBtn} style={{ color: copied ? 'green' : '' }}>
-                                {copied ? COPY_CHECK_ICON : COPY_ICON}
-                              </button>
-                            )}
-                          </CopyButton>
+                  <HoverCard.Dropdown bg="var(--top-card-background)" style={{ border: '1px solid var(--border-color)' }} onClick={(e) => e.stopPropagation()}>
+                    <div className={styles.dropdownContainer} >
+                      <div className={styles.hoverCardUserInfo}>
+                        <div className={styles.hoverCardUserIcon}>
+                          {action.user.avatar_url ? <img src={action.user.avatar_url} alt={action.user.company_name} /> : action.user.company_name.charAt(0)}
                         </div>
+                        <Text fw={700} component="span" truncate="end" className={styles.hoverCardCompanyName}>{action.user.company_name}</Text>
+                      </div>
+                      <div className={styles.hoverCardBtnsContainer}>
+                        <CopyButton value={action.user.email}>
+                          {({ copied, copy }) => (
+                            <Tooltip
+                              position="bottom"
 
-                        <div className={styles.dropdownUserInfoItem}>
-                          <p className={styles.phone}><span>{PHONE_ICON}</span> +965 5555 0133</p>
-                          <CopyButton value="+965 5555 0133">
-                            {({ copied, copy }) => (
-                              <button type="button" onClick={copy} className={styles.copyBtn} style={{ color: copied ? 'green' : '' }}>
-                                {copied ? COPY_CHECK_ICON : COPY_ICON}
-                              </button>
-                            )}
-                          </CopyButton>
-                        </div>
-                      </div>
-                      <div className={styles.divider} />
-                      <div className={styles.userItemContainer}>
-                        <p>Plan</p>
-                        <p>pro</p>
-                      </div>
-                      <div className={styles.userItemContainer}>
-                        <p>Member since</p>
-                        <p>Apr 2026</p>
+                              label={copied ? 'Copied' : action.user.email}
+                              styles={{
+                                tooltip: {
+                                  backgroundColor: 'var(--background-color)',
+                                  border: '1px solid var(--border-color)',
+                                  color: 'var(--primary-text)',
+                                },
+                              }}
+                            >
+                              <button onClick={copy} style={copied ? { color: 'var(--primary-text)' } : undefined}>{copied ? CHECK_ICON : EMAIL_ICON}</button>
+                            </Tooltip>
+                          )}
+                        </CopyButton>
+                        <CopyButton value={action.user.phone}>
+                          {({ copied, copy }) => (
+                            <Tooltip
+                              position="bottom"
+                              label={copied ? 'Copied' : (action.user.phone || 'No phone')}
+                              styles={{
+                                tooltip: {
+                                  backgroundColor: 'var(--background-color)',
+                                  border: '1px solid var(--border-color)',
+                                  color: 'var(--primary-text)',
+                                },
+                              }}
+                            >
+                              <button onClick={copy} style={copied ? { color: 'var(--primary-text)' } : undefined}>{copied ? CHECK_ICON : PHONE_ICON}</button>
+                            </Tooltip>
+                          )}
+                        </CopyButton>
+
                       </div>
                     </div>
                   </HoverCard.Dropdown>
@@ -234,7 +240,7 @@ function DesktopTable() {
                   {new Date(action.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).replace(/(\w{3}) /, '$1, ')}
                 </li>
                 <li className={styles.tableActions} onClick={(e) => e.stopPropagation()}>
-                  <Menu shadow="md" width={200} position="bottom-end" classNames={{ dropdown: styles.dropdown, item: styles.menuItem }}>
+                  <Menu shadow="md" width={200} position="bottom" classNames={{ dropdown: styles.dropdown, item: styles.menuItem }}>
                     <Menu.Target>
                       <button className={styles.moreBtn} onClick={() => { }}>{ELLIPSIS_ICON}</button>
                     </Menu.Target>
@@ -276,8 +282,8 @@ function DesktopTable() {
                 </div>
 
                 <div className={styles.modalUserText}>
-                  <span className={styles.companyName}>{action.user.company_name}</span>
-                  <span className={styles.userEmail}>{action.user.email}</span>
+                  <Text  component="span" truncate="end" className={styles.companyName}>{action.user.company_name}</Text>
+                  <Text component="span" truncate="end" className={styles.userEmail}>{action.user.email}</Text>
                 </div>
               </div>
               <div className={styles.modelBody}>

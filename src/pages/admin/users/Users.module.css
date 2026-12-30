@@ -2,7 +2,7 @@
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 24px;
+    gap: 16px;
     min-width: 0;
     min-height: 0;
 }
@@ -22,7 +22,7 @@
 .primaryKpis {
     display: grid;
     grid-template-columns: 1fr 2fr;
-    gap: 24px;
+    gap: 16px;
 }
 
 .primaryKpis>* {
@@ -325,3 +325,4 @@
     }
 
 }
+

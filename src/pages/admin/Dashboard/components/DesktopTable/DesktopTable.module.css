@@ -77,7 +77,7 @@
 
 .userInfoContainer {
     font-weight: 600;
-padding-right: 16px;
+    padding-right: 16px;
     border-radius: 8px;
     display: flex;
     gap: 16px;
@@ -194,7 +194,7 @@ padding-right: 16px;
 }
 
 .dropdown {
-    background-color: var(--background-color);
+    background-color: var(--top-card-background);
     border: 1px solid var(--border-color);
     color: var(--primary-text);
 }
@@ -211,55 +211,6 @@ padding-right: 16px;
     background-color: #f0f0f0;
 }
 
-.dropdownUserInfoContainer {
-    color: var(--primary-text);
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.copyBtn {
-    color: var(--primary-text);
-    padding: 4px;
-    border-radius: 9999px;
-}
-
-.copyBtn:hover {
-    background-color: #525252;
-    color: var(--brand-color);
-}
-
-.dropdownUserInfoItem {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.phone,
-.email {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-}
-
-.divider {
-    width: 100%;
-    height: 1px;
-    background-color: #525252;
-}
-
-.dropdownContainer {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    font-size: 14px;
-}
-
-.userItemContainer {
-    display: flex;
-    justify-content: space-between;
-}
 
 .modalContainer {
     display: flex;
@@ -366,18 +317,19 @@ padding-right: 16px;
     justify-content: center;
     gap: 8px;
     padding: 10px 16px;
-    border-radius: 12px;
+    border-radius: 8px;
     font-weight: 600;
+    color: var(--brand-text-color);
 }
 
 .approveBtn {
     background-color: var(--positive-bg);
-    color: var(--positive-text);
+
 }
 
 .declineBtn {
     background-color: var(--negative-bg);
-    color: var(--negative-text);
+
 }
 
 .downloadAllBtn {
@@ -387,7 +339,8 @@ padding-right: 16px;
     gap: 8px;
     width: 100%;
     padding: 10px 16px;
-    border-radius: 12px;
+    border-radius: 8px;
+    ;
     background-color: var(--brand-color);
     color: var(--brand-text-color);
     font-weight: 600;
@@ -432,4 +385,60 @@ padding-right: 16px;
 .reviewModalText {
     color: var(--primary-text);
     line-height: 1.5;
+}
+
+.hoverCardUserInfo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.hoverCardUserIcon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--brand-color);
+
+}
+
+
+
+.hoverCardUserIcon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+.dropdownContainer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hoverCardBtnsContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+}
+
+.hoverCardBtnsContainer button {
+    color: var(--brand-color);
+    padding: 6px;
+    border-radius: 50%;
+}
+
+.hoverCardBtnsContainer button:hover{
+    background-color: var( --hover-color);
+}
+
+.hoverCardCompanyName {
+    max-width: 150px;
+    display: inline-block;
 }

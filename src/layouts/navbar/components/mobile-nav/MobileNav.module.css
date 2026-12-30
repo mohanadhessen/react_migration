@@ -1,0 +1,14 @@
+.mobileNavContainer {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  width: min(100vw, 1900px);
+  transform: translateX(-50%);
+  z-index: 10;
+  padding: 12px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--background-color);
+}

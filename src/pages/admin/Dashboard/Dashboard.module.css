@@ -4,28 +4,28 @@
     flex-direction: column;
     min-width: 0;
     min-height: 0;
-    gap: 24px;
+    gap: 16px;
 }
 
 
 .dashboardCardContainer {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 16px;
 }
 
 
 
 .kpis {
     display: flex;
-    gap: 24px;
+    gap: 16px;
 }
 
 
 .primaryKpis {
     display: grid;
     grid-template-columns: 2fr 1fr;
-    gap: 24px;
+    gap: 16px;
 }
 
 .primaryKpis>* {
@@ -39,7 +39,7 @@
 
 .secondaryKpis {
 
-    gap: 24px;
+    gap: 16px;
     width: 100%;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -340,3 +340,4 @@
         display: block;
     }
 }
+

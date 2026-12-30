@@ -1,0 +1,30 @@
+.desktopNav {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  width: min(100vw, 1900px);
+  box-sizing: border-box;
+  transform: translateX(-50%);
+  z-index: 10;
+  padding: 24px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--background-color);
+}
+
+.linkContainers {
+  display: flex;
+  gap: 24px;
+  font-weight: 700;
+}
+
+.loginButton {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 9999px;
+  cursor: pointer;
+  background-color: #f3ecde;
+  color: var(--brand-text-color);
+  font-weight: 700;
+}

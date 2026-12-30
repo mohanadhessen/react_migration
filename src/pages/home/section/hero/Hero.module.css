@@ -1,0 +1,17 @@
+.desktopContainer {
+  display: block;
+}
+
+.mobileContainer {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .desktopContainer {
+    display: none;
+  }
+
+  .mobileContainer {
+    display: block;
+  }
+}

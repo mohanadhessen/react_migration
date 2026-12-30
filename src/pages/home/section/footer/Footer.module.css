@@ -1,0 +1,140 @@
+.footer {
+  min-height: 400px;
+  background-color: var(--card-background);
+  padding: 24px 48px ;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 48px 36px;
+}
+
+.leftSection {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  flex: 1 1 520px;
+}
+
+.logoContainer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.tagline {
+  color: var(--secondary-text);
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 420px;
+}
+
+.infoColumns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 64px;
+}
+
+.infoColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.columnHeading {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0 0 14px;
+}
+
+.columnLinks {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.columnLinks a {
+  color: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--secondary-text);
+}
+
+.columnLinks a:hover {
+  text-decoration: underline;
+}
+
+.linkdin {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.addressText {
+  color: var(--secondary-text);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.rightSection {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1 1 380px;
+  max-width: 520px;
+}
+
+.formFields {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+}
+
+.formFields > * {
+  flex: 1;
+}
+
+.sendMessageBtn {
+  align-self: flex-start;
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px 16px;
+}
+
+.copyright {
+  flex-basis: 100%;
+  margin: auto 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+  color: var(--secondary-text);
+  font-size: 14px;
+  text-align: center;
+}
+
+.linkdin{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 36px 24px 20px;
+  }
+
+  .rightSection {
+    max-width: 100%;
+  }
+
+  .formFields {
+    flex-direction: column;
+  }
+
+  .leftSection{
+flex-direction: column-reverse;
+  }
+}

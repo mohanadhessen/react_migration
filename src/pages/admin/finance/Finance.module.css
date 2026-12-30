@@ -4,13 +4,13 @@
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-  gap: 24px;
+  gap: 16px;
 }
 
 .dashboardCardContainer {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
 }
 
 .table {
@@ -27,7 +27,7 @@
 
 .kpis {
   display: flex;
-  gap: 24px;
+  gap: 16px;
 }
 
 .kpis > * {
@@ -76,3 +76,4 @@
     width: 100%;
   }
 }
+

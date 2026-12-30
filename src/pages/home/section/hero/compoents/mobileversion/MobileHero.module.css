@@ -1,0 +1,127 @@
+.mobileHero {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    
+}
+
+.topSection{
+    position: relative;
+}
+
+.heroImage {
+    height: 370px;
+    width: calc(100% - 48px);
+    border-radius: 30px;
+    object-fit: cover;
+    object-position: 90% center;
+    margin: auto;
+}
+
+
+.bottomSection {
+    padding: 0 24px;
+}
+
+.moibleHeroHeader {
+    line-height: 1.1;
+    margin-top: 30px;
+}
+
+.moibleHeroHeader span {
+    color: var(--brand-color);
+}
+
+.moibleHeroHeader .whiteSloganLine {
+    color: #fff;
+}
+
+.moibleHeroSubText {
+    color: var(--secondary-text);
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.moibleHeroSubText span {
+    color: var(--brand-color);
+}
+
+
+
+.mainBtn {
+    padding: 18px 30px;
+    font-size: 18px;
+    background-color: var(--brand-color);
+    color: var(--brand-text-color);
+    width: fit-content;
+    border-radius: 999px;
+    font-weight: 700;
+    width: 100%;
+}
+
+.proof {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    margin-top: 24px;
+    padding: 0 8px 16px;
+    margin-bottom: 12px;
+}
+
+.proofItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.proofHeader {
+    display: flex;
+    gap: 4px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.proofSubText {
+    color: var(--secondary-text);
+    font-size: 12px;
+}
+
+.plus {
+    color: var(--brand-color);
+}
+
+.divider {
+    align-self: stretch;
+    width: 1px;
+    min-height: 48px;
+    background-color: #444;
+}
+
+.projectsCard,
+.revenueCard,
+.successRateCard {
+    position: absolute;
+    display: block;
+    height: auto;
+    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.16));
+}
+
+.projectsCard {
+    width: 180px;
+    right: 12px;
+    top: -16px;
+}
+
+.revenueCard {
+    width: 200px;
+    left: 8px;
+    top: 50px;
+}
+
+.successRateCard {
+    width: 130px;
+    right: 12px;
+    bottom: -12px;
+}

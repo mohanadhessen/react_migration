@@ -1,0 +1,118 @@
+.accounting {
+    position: relative;
+    width: 100%;
+    min-height: 100dvh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    padding: 48px;
+    justify-content: center;
+}
+
+.accountingHeader {
+    align-self: center;
+    margin-bottom: 6px;
+}
+
+.accountingSubHeader {
+    align-self: center;
+    margin-bottom: 50px;
+    color: var(--secondary-text);
+}
+
+.accountingContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+.billingPeriod {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-self: center;
+    align-self: center;
+}
+
+.monthlyLabel {
+    color: var(--brand-color);
+    font-weight: 600;
+}
+
+.annuallyLabel {
+    color: var(--secondary-text);
+    font-weight: 600;
+    display: flex;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    white-space: nowrap;
+    align-items: center;
+    gap: 4px;
+}
+
+.savingsBadge {
+    display: flex;
+    color: var(--brand-color);
+    font-weight: 600;
+    font-size: small;
+    align-self: flex-start;
+    gap: 4px;
+    flex: 0 0 auto;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.savingsArrow {
+    display: block;
+    flex: 0 0 auto;
+    width: 3em;
+    height: 1em;
+}
+
+.savingsBadge > span {
+    transform: translateY(-4px);
+    display: inline-block;
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+.plansContainer {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    justify-content: center;
+    gap: 18px;
+}
+
+.planSkeleton {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    justify-content: center;
+    gap: 24px;
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .accounting {
+        padding: 24px;
+    }
+
+    .planSkeleton {
+        grid-template-columns: minmax(0, 360px);
+        justify-content: center;
+    }
+
+    .plansContainer {
+        grid-template-columns: minmax(0, 360px);
+        justify-content: center;
+        width: 100%;
+    }
+
+    .accountingContainer {
+        display: grid;
+        gap: 24px;
+    }
+
+    .planBody {
+        margin-top: 0;
+    }
+}

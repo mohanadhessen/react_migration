@@ -8,7 +8,7 @@
   --theme-preview-bg: #DDE3EB;
   --skeleton-color: #E1E6EB;
   --skeleton-highlight-color: #ECEFF3;
-  --brand-text-color: #FFF6EF;
+  --brand-text-color: #1C1B1D;
 
   --accent-color: #72A6DA;
 
@@ -16,7 +16,7 @@
   --positive-text: #166534;
   --negative-bg: #F9DEDE;
   --negative-text: #9B1C1C;
- --warning-bg: #FAF0D4;
+  --warning-bg: #FAF0D4;
   --hover-color: #f0f0f0;
 
 
@@ -29,7 +29,7 @@
 
 [data-theme="dark"] {
 
-  --brand-color: #DAA672;
+  --brand-color: #C18E5D;
   --background-color: #1b1b1d;
   --border-color: #444444;
   --primary-text: #F5F5F5;

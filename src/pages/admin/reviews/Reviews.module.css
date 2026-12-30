@@ -4,7 +4,7 @@
     flex-direction: column;
     min-width: 0;
     min-height: 0;
-    gap: 24px;
+    gap: 16px;
 }
 
 .reviews > section:last-child {
@@ -21,7 +21,7 @@
 
 .reviewKpis {
     display: flex;
-    gap: 24px;
+    gap: 16px;
 }
 
 .reviewKpis>* {
@@ -40,7 +40,7 @@
 .dashboardCardContainer {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 16px;
 }
 
 .quickActionSectionBodyContent {
@@ -116,11 +116,25 @@
 }
 
 .userText span,
+.companyName {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 .userEmail {
     display: block;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
+}
+
+.companyName {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .userEmail {
@@ -246,55 +260,56 @@
     gap: 8px;
 }
 
-.dropdownUserInfoContainer {
-    color: var(--primary-text);
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-
-}
-
-.copyBtn {
-    color: var(--primary-text);
-    padding: 4px;
-    border-radius: 9999px;
-}
-
-.copyBtn:hover {
-    background-color: #525252;
-    color: var(--brand-color);
-}
-
-.dropdownUserInfoItem {
+.hoverCardUserInfo {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 8px;
+    font-weight: 600;
 }
 
-.phone,
-.email {
+.hoverCardUserIcon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 12px;
+    background-color: var(--brand-color);
 }
 
-.divider {
+.hoverCardUserIcon img {
     width: 100%;
-    height: 1px;
-    background-color: #525252;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
 }
 
 .dropdownContainer {
     display: flex;
-    flex-direction: column;
-    gap: 8px;
-    font-size: 14px;
+    align-items: center;
+    justify-content: space-between;
 }
 
-.userItemContainer {
+.hoverCardBtnsContainer {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.hoverCardBtnsContainer button {
+    color: var(--brand-color);
+    padding: 6px;
+    border-radius: 50%;
+}
+
+.hoverCardBtnsContainer button:hover {
+    background-color: var(--hover-color);
+}
+
+.hoverCardCompanyName {
+    max-width: 150px;
+    display: inline-block;
 }
 
 .enter {
@@ -386,3 +401,4 @@
         display: block;
     }
 }
+

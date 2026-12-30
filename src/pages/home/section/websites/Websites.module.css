@@ -1,0 +1,43 @@
+.websites {
+    position: relative;
+    width: 100%;
+    min-height: 100dvh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    padding: 48px;
+    justify-content: center;
+}
+
+.websiteSectionHeader {
+    margin: 0 auto 6px auto;
+    text-align: center;
+}
+
+.subText {
+    color: var(--secondary-text);
+    margin: 0 auto 80px auto;
+    text-align: center;
+}
+
+.plansContainer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 360px));
+    justify-content: center;
+    gap: 24px;
+}
+
+@media (max-width: 768px) {
+    .websites {
+        padding: 24px;
+    }
+
+    .plansContainer {
+        grid-template-columns: minmax(0, 360px);
+        justify-content: center;
+        width: 100%;
+    }
+    .websiteSectionHeader{
+        text-align: left;
+    }
+}

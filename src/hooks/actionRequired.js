@@ -1,6 +1,6 @@
 
 
-import { TEST_USERS } from './dropDownSearch'
+
 
 const REVIEW_COMMENTS = [
     "The team explained each step clearly and answered all of my questions.",
@@ -26,7 +26,13 @@ const TEST_ACTION = {
             type: "request",
             id: "req_0",
             created_at: "2026-11-05T09:30:00Z",
-            user: TEST_USERS[0],
+            user: {
+                hash_id: "0190a1b2c3d47e8f9a0b1c2d3e4f5a6b",
+                company_name: "Mobarak Trading",
+                email: "info@mobarak-trading.com",
+                phone: "+965 51234567",
+                avatar_url: "https://i.pravatar.cc/80?img=12",
+            },
             request: {
                 request_id: "0194a2000",
                 service_type: "partnership",
@@ -41,7 +47,13 @@ const TEST_ACTION = {
             type: "request",
             id: "req_1",
             created_at: "2026-11-05T08:15:00Z",
-            user: TEST_USERS[1],
+            user: {
+                hash_id: "0190a1b2c3d57a1b2c3d4e5f6a7b8c9d",
+                company_name: "Moon Logistics",
+                email: "ops@moonlogistics.kw",
+                phone: null,
+                avatar_url: null,
+            },
             request: {
                 request_id: "0194a2001",
                 service_type: "feasibility study",
@@ -63,7 +75,13 @@ const TEST_ACTION = {
             type: "review",
             id: "rev_3",
             created_at: "2026-11-04T09:30:00Z",
-            user: TEST_USERS[2],
+            user: {
+                hash_id: "0190a1b2c3d67b2c3d4e5f6a7b8c9d0e",
+                company_name: "Al Mohannad Consulting",
+                email: "contact@mohannad.co",
+                phone: "+965 62345678",
+                avatar_url: null,
+            },
             request: null,
             review: {
                 review_id: "0194b3003",
@@ -76,7 +94,13 @@ const TEST_ACTION = {
             type: "request",
             id: "req_2",
             created_at: "2026-11-04T07:45:00Z",
-            user: TEST_USERS[3],
+            user: {
+                hash_id: "0190a1b2c3d77c3d4e5f6a7b8c9d0e1f",
+                company_name: "Modern Builders",
+                email: "mona@modernbuilders.com",
+                phone: null,
+                avatar_url: null,
+            },
             request: {
                 request_id: "0194a2002",
                 service_type: "partnership",
@@ -91,7 +115,13 @@ const TEST_ACTION = {
             type: "request",
             id: "req_3",
             created_at: "2026-11-03T14:20:00Z",
-            user: TEST_USERS[4],
+            user: {
+                hash_id: "0190a1b2c3d87d4e5f6a7b8c9d0e1f2a",
+                company_name: "Gulf Horizon International Engineering & Contracting Co.",
+                email: "procurement.department@gulfhorizon-engineering.com",
+                phone: "+965 93456789",
+                avatar_url: "https://i.pravatar.cc/80?img=47",
+            },
             request: {
                 request_id: "0194a2003",
                 service_type: "feasibility study",
@@ -113,7 +143,13 @@ const TEST_ACTION = {
             type: "review",
             id: "rev_4",
             created_at: "2026-11-03T11:10:00Z",
-            user: TEST_USERS[5],
+            user: {
+                hash_id: "0190a1b2c3d97e5f6a7b8c9d0e1f2a3b",
+                company_name: "Delta Trading",
+                email: "ahmed@deltatrading.com",
+                phone: "+965 55667788",
+                avatar_url: null,
+            },
             request: null,
             review: {
                 review_id: "0194b3004",
@@ -229,7 +265,51 @@ const TEST_ACTION = {
             review: null,
         },
         ...Array.from({ length: 15 }, (_, index) => {
-            const user = TEST_USERS[index % TEST_USERS.length];
+            const extraUsers = [
+                {
+                    hash_id: "0190a1b2c3d47e8f9a0b1c2d3e4f5a6b",
+                    company_name: "Mobarak Trading",
+                    email: "info@mobarak-trading.com",
+                    phone: "+965 51234567",
+                    avatar_url: "https://i.pravatar.cc/80?img=12",
+                },
+                {
+                    hash_id: "0190a1b2c3d57a1b2c3d4e5f6a7b8c9d",
+                    company_name: "Moon Logistics",
+                    email: "ops@moonlogistics.kw",
+                    phone: null,
+                    avatar_url: null,
+                },
+                {
+                    hash_id: "0190a1b2c3d67b2c3d4e5f6a7b8c9d0e",
+                    company_name: "Al Mohannad Consulting",
+                    email: "contact@mohannad.co",
+                    phone: "+965 62345678",
+                    avatar_url: null,
+                },
+                {
+                    hash_id: "0190a1b2c3d77c3d4e5f6a7b8c9d0e1f",
+                    company_name: "Modern Builders",
+                    email: "mona@modernbuilders.com",
+                    phone: null,
+                    avatar_url: null,
+                },
+                {
+                    hash_id: "0190a1b2c3d87d4e5f6a7b8c9d0e1f2a",
+                    company_name: "Gulf Horizon International Engineering & Contracting Co.",
+                    email: "procurement.department@gulfhorizon-engineering.com",
+                    phone: "+965 93456789",
+                    avatar_url: "https://i.pravatar.cc/80?img=47",
+                },
+                {
+                    hash_id: "0190a1b2c3d97e5f6a7b8c9d0e1f2a3b",
+                    company_name: "Delta Trading",
+                    email: "ahmed@deltatrading.com",
+                    phone: "+965 55667788",
+                    avatar_url: null,
+                },
+            ];
+            const user = extraUsers[index % extraUsers.length];
             const isRequest = index < 2;
 
             return {

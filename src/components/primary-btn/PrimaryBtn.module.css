@@ -5,7 +5,8 @@
   gap: 8px;
   color: var(--brand-text-color);
   background-color: var(--brand-color);
-  padding: 8px 12px;
+  padding: 14px 28px;
   border-radius: 9999px;
   font-weight: 600;
+  width: 100%;
 }

@@ -1,0 +1,109 @@
+.loginModal {}
+
+.formContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.formContent {
+    display: flex;
+    flex-direction: column;
+}
+
+.formFields {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.btnContainer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.signupActions {
+    margin-top: 14px;
+    gap: 14px;
+}
+
+.termsCheckbox {
+    margin-top: 0;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: #888;
+    font-size: small;
+    opacity: 0.5;
+}
+
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--border-color);
+}
+
+.google {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    gap: 8px;
+    justify-content: center;
+    padding: 14px 28px;
+    border-radius: 9999px;
+    width: 100%;
+    background-color: var(--top-card-background);
+}
+
+.createAccount {
+    margin: 4px 0 0;
+    text-align: center;
+    font-size: 14px;
+    color: var(--secondary-text);
+}
+
+.alternativeActions {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.createAccountLink {
+    color: var(--brand-color);
+    font-weight: 600;
+}
+
+.createAccountLink:hover {
+    text-decoration: underline;
+}
+
+.container {
+    opacity: 0;
+    position: absolute;
+    pointer-events: none;
+}
+
+
+
+.container.active {
+    opacity: 1;
+    position: static;
+    pointer-events: auto;
+}
+
+.SignupUserInfo{
+    display: flex;
+    gap: 24px;
+}

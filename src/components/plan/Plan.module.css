@@ -1,0 +1,97 @@
+.plan {
+    border-radius: 16px;
+    flex-direction: column;
+    padding: 28px 24px;
+    display: flex;
+    width: 100%;
+    max-width: 360px;
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    gap: 20px;
+    position: relative;
+    min-height: 583px;
+}
+
+.planHeaderRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.mostPopular {
+    border-radius: 6px;
+    padding: 4px 10px;
+    background-color: var(--top-card-background);
+    border: 1px solid var(--border-color);
+    color: var(--primary-text);
+    font-size: smaller;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.namePriceContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.planName {
+    font-weight: 600;
+    font-size: large;
+    width: fit-content;
+}
+
+.planPriceContainer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.planBtn {
+    background-color: #363636;
+    color: var(--primary-text);
+    font-weight: 600;
+    font-size: large;
+    padding: 8px 16px;
+    border-radius: 9999px;
+    height: 44px;
+    width: 100%;
+}
+
+.featuresContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-weight: 600;
+    font-size: small;
+    border-top: 1px var(--border-color) dashed;
+    padding-top: 24px;
+    margin-top: 4px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 24px;
+    font-size: 16px;
+}
+
+.planDescription {
+    color: var(--secondary-text);
+    width: fit-content;
+   
+}
+
+.viewList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+@media (max-width: 768px) {
+    .plan {
+        width: 100%;
+    }
+}
