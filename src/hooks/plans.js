@@ -44,7 +44,6 @@ export const MOCK_PLANS = [
       { en: 'Advanced KPI Analytics', enabled: true },
       { en: 'Bank Integrations', enabled: true },
       { en: 'Multiple Branches', enabled: true },
-      { en: 'Phone Support', enabled: true },
     ],
   },
   {

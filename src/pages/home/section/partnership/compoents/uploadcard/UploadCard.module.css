@@ -1,0 +1,49 @@
+.uploadCard {}
+
+.dragContainer {
+    background-color: var(--top-card-background);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 16px;
+    text-align: center;
+    border: 1px dashed #808080;
+}
+
+.dragContainer:hover {
+    border: 1px dashed var(--brand-color);
+    cursor: pointer;
+}
+
+.dragContainer svg {
+    height: 32px;
+    width: 32px;
+}
+
+.iconContainer {
+    margin-bottom: 6px;
+    color: var(--secondary-text);
+}
+
+
+.mainText{
+    font-weight: 700;
+    font-size: 14px;
+}
+
+
+.subText{
+    color: var(--secondary-text);
+    font-size: small;
+    margin-top: 6px;
+}
+
+
+
+@media (max-width: 768px) {
+    .dragContainer{
+        min-height: 225px;
+    }
+}

@@ -19,7 +19,8 @@ function Home() {
       <main id="home" className={styles.home}>
         <Navbar />
         <Hero />
-        <FeasibilityStudy/>
+        <Partnership />
+        <FeasibilityStudy />
         <Accounting />
         <Websites />
         <Footer />

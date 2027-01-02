@@ -13,9 +13,7 @@ function DesktopHero() {
             build your project<br /><span className={styles.whiteSloganLine}>in months not years,</span><br /><span>without fear</span>
           </h1>
           <p className={styles.heroSubText}>
-            Stop wasting time searching, planning, and verifying. Let us do the work for you.
-            We research, develop, and validate your project ideas before you invest in building them.
-            Already running a business? We help you improve operations, manage resources, and take your business to the next level.
+            Stop wasting time planning and verifying. We research and validate your ideas before you invest. Already running a business? We optimize operations, manage resources, and drive growth.
           </p>
         </div>
         <button className={styles.mainBtn}>Request a Free Consultation</button>

@@ -14,6 +14,7 @@
   width: fit-content;
   border-radius: 999px;
   font-weight: 700;
+  min-width: 325px;
 }
 
 .slogan {
@@ -30,9 +31,9 @@
 }
 
 .heroSubText {
-  max-width: 630px;
+  max-width: 620px;
   line-height: 1.6;
-  font-size: 19px;
+  font-size: 18px;
   margin: 24px 0 32px;
   color: var(--secondary-text);
 }
@@ -92,6 +93,7 @@
   display: flex;
   gap: 48px;
   margin-top: 32px;
+  min-width: 325px;
 }
 
 .divider {

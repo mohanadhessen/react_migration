@@ -97,3 +97,21 @@
   cursor: pointer;
   margin-top: 8px;
 }
+
+
+@media (max-width: 768px){
+  .feasibilityStudy{
+    padding: 0 24px;
+  }
+  .applicationContainer{
+    flex-direction: column;
+  }
+  .applicationInputFilds{
+    margin-top: 24px;
+    width: 100% ;
+    padding: 18px;
+  }
+  .subText{
+    margin-bottom: 12px;
+  }
+}
